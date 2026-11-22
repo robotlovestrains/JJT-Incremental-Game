@@ -6,10 +6,11 @@ addLayer("MSLRM", {
         unlocked: true,
 		points: new Decimal(0),
         time: new Decimal(0),
-        timeEffect: new Decimal(0),
+        timeEffecta: new Decimal(0),
         timeEffectb: new Decimal(0),
         timeEffectc: new Decimal(0),
         timeEffectd: new Decimal(0),
+        timeEffecte: new Decimal(0),
     }},
     color: "#f470fe",
     requires: new Decimal(1e85),
@@ -21,7 +22,11 @@ addLayer("MSLRM", {
     gainMult() {
         mult = new Decimal(1)
 
-        if(getBuyableAmount(this.layer, 11).gte(1)) mult = mult.times(player[this.layer].timeEffect)
+        if(getBuyableAmount(this.layer, 11).gte(1)) mult = mult.times(player[this.layer].timeEffecta)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -39,6 +44,7 @@ addLayer("MSLRM", {
 
         if(getBuyableAmount('WINRM', 31).gte(1)) Gen = Gen.add(0.25)
         if(getBuyableAmount('WSMRM', 51).gte(1)) Gen = Gen.add(0.75)
+        if(hasMilestone('TLGRM', 24)) Gen = Gen.add(0.25)
 
         return Gen
     },
@@ -47,28 +53,32 @@ addLayer("MSLRM", {
 
         if(getBuyableAmount(this.layer, 11).gte(1)) gain = new Decimal(0.001);
 
-        if(getBuyableAmount(this.layer, 21).gte(1)) gain = gain.times(buyableEffect(this.layer, 21));
-        if(getBuyableAmount(this.layer, 31).gte(1)) gain = gain.times(buyableEffect(this.layer, 31));
-        if(getBuyableAmount(this.layer, 41).gte(1)) gain = gain.times(buyableEffect(this.layer, 41));
-        if(getBuyableAmount(this.layer, 42).gte(1)) gain = gain.times(buyableEffect(this.layer, 42));
-        if(getBuyableAmount(this.layer, 51).gte(1)) gain = gain.times(buyableEffect(this.layer, 51));
-        if(getBuyableAmount(this.layer, 52).gte(1)) gain = gain.times(player[this.layer].timeEffectb);
-        if(getBuyableAmount(this.layer, 61).gte(1)) gain = gain.times(buyableEffect(this.layer, 61));
-        if(getBuyableAmount(this.layer, 71).gte(1)) gain = gain.times(buyableEffect(this.layer, 71));
-        if(getBuyableAmount(this.layer, 91).gte(1)) gain = gain.times(buyableEffect(this.layer, 91));
-        if(getBuyableAmount(this.layer, 101).gte(1)) gain = gain.times(buyableEffect(this.layer, 101));
-        if(getBuyableAmount(this.layer, 102).gte(1)) gain = gain.times(buyableEffect(this.layer, 102));
-        if(getBuyableAmount(this.layer, 111).gte(1)) gain = gain.times(buyableEffect(this.layer, 111));
-        if(getBuyableAmount(this.layer, 121).gte(1)) gain = gain.times(buyableEffect(this.layer, 121));
-        if(getBuyableAmount('WSMRM', 21).gte(1)) gain = gain.times(buyableEffect('WSMRM', 21));
-        if(getBuyableAmount('WSMRM', 31).gte(1)) gain = gain.times(buyableEffect('WSMRM', 31));
+        if(getBuyableAmount(this.layer, 21).gte(1)) mult = mult.times(buyableEffect(this.layer, 21));
+        if(getBuyableAmount(this.layer, 31).gte(1)) mult = mult.times(buyableEffect(this.layer, 31));
+        if(getBuyableAmount(this.layer, 41).gte(1)) mult = mult.times(buyableEffect(this.layer, 41));
+        if(getBuyableAmount(this.layer, 42).gte(1)) mult = mult.times(buyableEffect(this.layer, 42));
+        if(getBuyableAmount(this.layer, 51).gte(1)) mult = mult.times(buyableEffect(this.layer, 51));
+        if(getBuyableAmount(this.layer, 52).gte(1)) mult = mult.times(player[this.layer].timeEffectb);
+        if(getBuyableAmount(this.layer, 61).gte(1)) mult = mult.times(buyableEffect(this.layer, 61));
+        if(getBuyableAmount(this.layer, 71).gte(1)) mult = mult.times(buyableEffect(this.layer, 71));
+        if(getBuyableAmount(this.layer, 91).gte(1)) mult = mult.times(buyableEffect(this.layer, 91));
+        if(getBuyableAmount(this.layer, 101).gte(1)) mult = mult.times(buyableEffect(this.layer, 101));
+        if(getBuyableAmount(this.layer, 102).gte(1)) mult = mult.times(buyableEffect(this.layer, 102));
+        if(getBuyableAmount(this.layer, 111).gte(1)) mult = mult.times(buyableEffect(this.layer, 111));
+        if(getBuyableAmount(this.layer, 121).gte(1)) mult = mult.times(buyableEffect(this.layer, 121));
+        if(getBuyableAmount('WSMRM', 21).gte(1)) mult = mult.times(buyableEffect('WSMRM', 21));
+        if(getBuyableAmount('WSMRM', 31).gte(1)) mult = mult.times(buyableEffect('WSMRM', 31));
         if(getBuyableAmount('DNTRM', 31).gte(1)) mult = mult.times(buyableEffect('DNTRM', 31));
-        if(getBuyableAmount('WSMRM', 41).gte(1)) gain = gain.times(buyableEffect('WSMRM', 41));
-        if(getBuyableAmount('WSMRM', 51).gte(1)) gain = gain.times(buyableEffect('WSMRM', 51));
+        if(getBuyableAmount('WSMRM', 41).gte(1)) mult = mult.times(buyableEffect('WSMRM', 41));
+        if(getBuyableAmount('WSMRM', 51).gte(1)) mult = mult.times(buyableEffect('WSMRM', 51));
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61));
 
         let exp = new Decimal(1);
 
-        gain = gain.pow(exp);
+        mult = mult.pow(exp);
 
         return gain
     },
@@ -175,6 +185,9 @@ addLayer("MSLRM", {
                     { "color": "#fac2ff", "font-size": "24px" }],
                 ["display-text",
                     function() { if(getBuyableAmount('BSGRM', 11).gte(1)) return 'x' + format(player[this.layer].timeEffectd) + ' All Class Negitive Non-Static Layers' },
+                    { "color": "#fac2ff", "font-size": "24px" }],
+                ["display-text",
+                    function() { if(getBuyableAmount('VTGRM', 31).gte(1)) return '/' + format(player[this.layer].timeEffecte) + ' Ca$h Requirement' },
                     { "color": "#fac2ff", "font-size": "24px" }],
             ],
             unlocked() {return getBuyableAmount('MSLRM', 11).gte(1)},
@@ -439,7 +452,7 @@ addLayer("MSLRM", {
 
         effect = new Decimal(1.5).pow(player[this.layer].time.add(1).pow(0.25).add(-1));
 
-        player[this.layer].timeEffect = effect;
+        player[this.layer].timeEffecta = effect;
 
         effect = new Decimal(2).pow(new Decimal.max(player[this.layer].time.add(-99e-3), new Decimal(1)).pow(0.25).log10());
 
@@ -452,6 +465,10 @@ addLayer("MSLRM", {
         effect = new Decimal(1.5).pow(new Decimal.max(player[this.layer].time.add(-1577880000), new Decimal(1)).pow(1.2).log10());
 
         player[this.layer].timeEffectd = effect;
+
+        effect = new Decimal(10).pow(new Decimal.max(player[this.layer].time.add(-1262304000000), new Decimal(1)).pow(7).log10());
+
+        player[this.layer].timeEffecte = effect;
 
         if(hasMilestone('TLGRM', 21)) {
             if(layers[this.layer].buyables[11].canAfford() && getBuyableAmount(this.layer, 11).lt(layers[this.layer].buyables[11].purchaseLimit)) {
@@ -525,6 +542,10 @@ addLayer("WINRM", {
         mult = new Decimal(1)
 
         if(getBuyableAmount('MSLRM', 131).gte(1)) mult = mult.times(buyableEffect('MSLRM', 131))
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -542,6 +563,7 @@ addLayer("WINRM", {
 
         if(getBuyableAmount(this.layer, 41).gte(1)) Gen = Gen.add(0.25)
         if(getBuyableAmount('WSMRM', 51).gte(1)) Gen = Gen.add(0.75)
+        if(hasMilestone('TLGRM', 24)) Gen = Gen.add(0.25)
 
         return Gen
     },
@@ -712,6 +734,11 @@ addLayer("WSMRM", {
     exponent: 0.05,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -729,6 +756,7 @@ addLayer("WSMRM", {
 
         if(getBuyableAmount('WINRM', 51).gte(1)) Gen = Gen.add(0.25)
         if(getBuyableAmount(this.layer, 51).gte(1)) Gen = Gen.add(0.75)
+        if(hasMilestone('TLGRM', 24)) Gen = Gen.add(0.25)
 
         return Gen
     },
@@ -805,7 +833,7 @@ addLayer("WSMRM", {
         21: {
             title() {return "<h2>WSM #2</h2>"},
             cost(x) { return new Decimal(1) },
-            display() { return "<h2>x25 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><h3>Effect: x"+format(this.effect())+"</h3>" },
+            display() { return "<h2>x25 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
             effect() { return getBuyableAmount(this.layer, this.id).times(24).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
@@ -819,7 +847,7 @@ addLayer("WSMRM", {
         31: {
             title() {return "<h2>WSM #3</h2>"},
             cost(x) { return new Decimal(5) },
-            display() { return "<h2>x40 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><h3>Effect: x"+format(this.effect())+"</h3>" },
+            display() { return "<h2>x40 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
             effect() { return getBuyableAmount(this.layer, this.id).times(39).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
@@ -833,7 +861,7 @@ addLayer("WSMRM", {
         41: {
             title() {return "<h2>WSM #4</h2>"},
             cost(x) { return new Decimal(500) },
-            display() { return "<h2>x10 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><h3>Effect: x"+format(this.effect())+"</h3>" },
+            display() { return "<h2>x10 Time</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
             effect() { return getBuyableAmount(this.layer, this.id).times(9).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
@@ -904,6 +932,10 @@ addLayer("DNTRM", {
         mult = new Decimal(1)
 
         if(getBuyableAmount(this.layer, 11).gte(1)) mult = mult.times(buyableEffect(this.layer, 11))
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -982,7 +1014,7 @@ addLayer("DNTRM", {
         11: {
             title() {return "<h2>DNT #1</h2>"},
             cost(x) { return new Decimal(1) },
-            display() { return "<h2>x2 DNT</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><h3>Effect: x"+format(this.effect())+"</h3>" },
+            display() { return "<h2>x2 DNT</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
             effect() { return getBuyableAmount(this.layer, this.id).times(1).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
@@ -995,7 +1027,7 @@ addLayer("DNTRM", {
         21: {
             title() {return "<h2>DNT #2</h2>"},
             cost(x) { return new Decimal(5) },
-            display() { return "<h2>x2 Skill</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><h3>Effect: x"+format(this.effect())+"</h3>" },
+            display() { return "<h2>x2 Skill</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
             effect() { return getBuyableAmount(this.layer, this.id).times(1).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
@@ -1079,7 +1111,7 @@ addLayer("BSGRM", {
         unlocked: true,
 		points: new Decimal(0),
     }},
-    color: "#36b08d",
+    color: "#36b08d", // 610064
     requires: new Decimal(1e256),
     resource: "Blessing",
     baseResource: "Skill",
@@ -1088,6 +1120,11 @@ addLayer("BSGRM", {
     exponent: 0.05,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -1186,7 +1223,7 @@ addLayer("BSGRM", {
             title() {return "<h2>BSG #3</h2>"},
             cost(x) { return new Decimal(10) },
             display() { return "<h2>x1,000,000 Skill</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
-            effect() { return getBuyableAmount(this.layer, this.id).times(1e6).add(1) },
+            effect() { return getBuyableAmount(this.layer, this.id).times(999999).add(1) },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
@@ -1195,6 +1232,346 @@ addLayer("BSGRM", {
             purchaseLimit: new Decimal(1),
             branches: [],
             unlocked() {return getBuyableAmount(this.layer, 21).gte(1)},
+        },
+    },
+    deactivated() {
+        let inactive = false
+        if(player['ITWRM'].ActiveChallenge) inactive = true
+        return inactive
+    },
+})
+
+addLayer("VTGRM", {
+    name: "Vintage",
+    symbol: "VTG",
+    position: 20,
+    startData() { return {
+        unlocked: true,
+		points: new Decimal(0),
+    }},
+    color: "#610064",
+    requires: new Decimal(1e295),
+    resource: "Vintage",
+    baseResource: "Skill",
+    baseAmount() {return player.points},
+    type: "normal",
+    exponent: 0.05,
+    gainMult() {
+        mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
+
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    row: 0,
+    layerShown() {
+        let vis = false
+        if(hasMilestone('TLGRM', 23)) vis = true
+        return vis
+    },
+    passiveGeneration() {
+        let Gen = new Decimal(0)
+
+        return Gen
+    },
+    infoboxes: {
+        1: {
+            title: "Info About this layer",
+            body() { return "More Help Somehow?" },
+        },
+    },
+    resetDescription: "Reset Skill For ",
+    tabFormat: {
+        "Upgrades": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Vintage (VTG)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                "blank",
+                ["row", [["buyable", 11]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 21]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 31]]],
+            ],
+        },
+        "Reset": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Vintage (VTG)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                "blank",
+                "prestige-button",
+            ],
+            unlocked() {return layers['VTGRM'].passiveGeneration().lt(0.25)},
+        },
+        "Autogain": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Vintage (VTG)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                ["display-text",
+                    function() { return 'You are gaining +' + format(layers[this.layer].passiveGeneration().times(getResetGain(this.layer))) + ' VTG/s and the percent is '+format(layers[this.layer].passiveGeneration().times(100))+'%' },
+                    { "color": "#ffffff", "font-size": "16px" }],
+            ],
+            unlocked() {return layers['VTGRM'].passiveGeneration().gt(0)},
+        },
+    },
+    buyables: {
+        11: {
+            title() {return "<h2>VTG #1</h2>"},
+            cost(x) { return new Decimal(1) },
+            display() { return "<h2>Buy Max ДА ,XST, IFE and IFT</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [21],
+        },
+        21: {
+            title() {return "<h2>VTG #2</h2>"},
+            cost(x) { return new Decimal(10) },
+            display() { return "<h2>Buy Max 1st Ca$h Buyable, All UIP, AUI, UUP Buyables, 2nd TES Buyable, All 'A' Buyables and All IF. Buyables</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [31],
+        },
+        31: {
+            title() {return "<h2>VTG #3</h2>"},
+            cost(x) { return new Decimal(25) },
+            display() { return "<h2>Unlock Another Time Boost</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [],
+        },
+    },
+    deactivated() {
+        let inactive = false
+        if(player['ITWRM'].ActiveChallenge) inactive = true
+        return inactive
+    },
+})
+
+addLayer("JARRM", {
+    name: "Just Air",
+    symbol: "JAR",
+    position: 21,
+    startData() { return {
+        unlocked: true,
+		points: new Decimal(0),
+    }},
+    color: "#4344c9",
+    requires: new Decimal("e360"),
+    resource: "Air",
+    baseResource: "Skill",
+    baseAmount() {return player.points},
+    type: "normal",
+    exponent: 0.05,
+    gainMult() {
+        mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(buyableEffect('JARRM', 11))
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+        if(getBuyableAmount('JARRM', 51).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
+        if(getBuyableAmount('JARRM', 71).gte(1)) mult = mult.times(100)
+
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    row: 0,
+    layerShown() {
+        let vis = false
+        if(hasMilestone('TLGRM', 25)) vis = true
+        return vis
+    },
+    passiveGeneration() {
+        let Gen = new Decimal(0)
+
+        if(getBuyableAmount('JARRM', 41).gte(1)) Gen = Gen.add(0.25)
+        if(getBuyableAmount('JARRM', 51).gte(1)) Gen = Gen.add(0.75)
+
+        return Gen
+    },
+    infoboxes: {
+        1: {
+            title: "Info About this layer",
+            body() { return "Air" },
+        },
+    },
+    resetDescription: "Reset Skill For ",
+    tabFormat: {
+        "Upgrades": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Air (JAR)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                "blank",
+                ["row", [["buyable", 11]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 21]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 31]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 41]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 51]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 61]]],
+                "blank",
+                "blank",
+                ["row", [["buyable", 71]]],
+            ],
+        },
+        "Reset": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Air (JAR)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                "blank",
+                "prestige-button",
+            ],
+            unlocked() {return layers['JARRM'].passiveGeneration().lt(0.25)},
+        },
+        "Autogain": {
+            content: [
+                ["infobox", 1],
+                "blank",
+                ["display-text",
+                    function() { return 'You have ' + format(player[this.layer].points) + ' Air (JAR)' },
+                    { "color": "#ffffff", "font-size": "24px" }],
+                ["display-text",
+                    function() { return 'You are gaining +' + format(layers[this.layer].passiveGeneration().times(getResetGain(this.layer))) + ' JAR/s and the percent is '+format(layers[this.layer].passiveGeneration().times(100))+'%' },
+                    { "color": "#ffffff", "font-size": "16px" }],
+            ],
+            unlocked() {return layers['JARRM'].passiveGeneration().gt(0)},
+        },
+    },
+    buyables: {
+        11: {
+            title() {return "<h2>JAR #1</h2>"},
+            cost(x) { return new Decimal(1) },
+            display() { return "<h2>x10 All Non-Static Class -1 and 0 Layers upto this point and /10 All Static Class -1 Layers' Requirements</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
+            effect() { return getBuyableAmount(this.layer, this.id).times(9).add(1) },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [21],
+        },
+        21: {
+            title() {return "<h2>JAR #2</h2>"},
+            cost(x) { return new Decimal(10) },
+            display() { return "<h2>Air Boost All Non-Static Class -1 and 0 Layers upto this point and / All Static Class -1 Layers' Requirements</h2><br><h3>Log10(Air + 1) + 1</h3><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
+            effect() { return getBuyableAmount(this.layer, this.id).times(player[this.layer].points.add(1).log10()).add(1) },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [31],
+        },
+        31: {
+            title() {return "<h2>JAR #3</h2>"},
+            cost(x) { return new Decimal(100) },
+            display() { return "<h2>Air Boost All Non-Static Class -1 and 0 Layers upto this point again and / All Static Class -1 Layers' Requirements again</h2><br><h3>Log25(Air^2 + 1) + 1</h3><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
+            effect() { return getBuyableAmount(this.layer, this.id).times(player[this.layer].points.pow(2).add(1).log(25)).add(1) },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [41],
+        },
+        41: {
+            title() {return "<h2>JAR #4</h2>"},
+            cost(x) { return new Decimal(250) },
+            display() { return "<h2>Gain 25% of Air/s And Remove Air's Reset Button</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [51],
+        },
+        51: {
+            title() {return "<h2>JAR #5</h2>"},
+            cost(x) { return new Decimal(200) },
+            display() { return "<h2>Gain +75% of Air/s And x10 Air</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
+            effect() { return getBuyableAmount(this.layer, this.id).times(9).add(1) },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [61],
+        },
+        61: {
+            title() {return "<h2>JAR #6</h2>"},
+            cost(x) { return new Decimal(1e3) },
+            display() { return "<h2>Air Boost All Non-Static Class -1 and 0 Layers upto this point again and / All Static Class -1 Layers' Requirements again</h2><br><h3>Log5(Air/100 + 1) + 1</h3><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+"</h3>" },
+            effect() { return getBuyableAmount(this.layer, this.id).times(player[this.layer].points.times(1/100).add(1).log(5)).add(1) },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [71],
+        },
+        71: {
+            title() {return "<h2>JAR #7</h2>"},
+            cost(x) { return new Decimal(1e3) },
+            display() { return "<h2>x100 Air and x10,000 Skill</h2><br><br><br><h2>Cost: "+format(this.cost())+"</h2>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            purchaseLimit: new Decimal(1),
+            branches: [],
         },
     },
     deactivated() {

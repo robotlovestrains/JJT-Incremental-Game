@@ -10,6 +10,8 @@ let modInfo = {
 		"layers_v2/ClassZero.js",
 		"layers_extra/MiniGameII.js",
 		"layers_extra/ComTree.js",
+		"layers_extra/MiniGameIII.js",
+		"layers_extra/AlternateStart.js",
 		"tree.js",
 	],
 
@@ -20,15 +22,21 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "12.1"
+let value = "13.0"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Halloween End",
+	name: "Exspantion 0",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 13.0 Exspantion 0</h3><br>
+		- Added More Content<br>
+		- Fixed some bugs<br>
+		Full Remaster on Jan 1st 27<br>
+		I'm Sorry But it won't be like a Mess<br>
+		<br>
 	<h3>vAlpha 12.1 Halloween End</h3><br>
 		- Removed The Obtainability of Halloween Boosts<br>
 		Halloween is Gone<br>
@@ -249,10 +257,13 @@ function getPointGen() {
 	if(hasMilestone('TLGRM', 17)) gain = gain.times(10)
     gain = gain.times(player['MULTRM'].layerEffect)
 	if(hasMilestone('TLGRM', 21)) gain = gain.times(1e15)
+	if(hasMilestone('TLGRM', 24)) gain = gain.times(1e15)
 
 	if(getBuyableAmount('MSLRM', 81).gte(1)) gain = gain.times(player['MSLRM'].timeEffectc)
 	if(getBuyableAmount('DNTRM', 21).gte(1)) gain = gain.times(buyableEffect('DNTRM', 21))
 	if(getBuyableAmount('BSGRM', 31).gte(1)) gain = gain.times(buyableEffect('BSGRM', 31))
+	if(getBuyableAmount('JARRM', 11).gte(1)) gain = gain.times(buyableEffect('JARRM', 11))
+    if(getBuyableAmount('JARRM', 71).gte(1)) gain = gain.times(10e3)
 
 	let pow = new Decimal(1)
 	if(inChallenge('ITWRM', 11)) pow = pow.times(0.5)
@@ -300,7 +311,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return hasMilestone('TLGRM', 23)
+	//return hasMilestone('TLGRM', 23)
 }
 
 

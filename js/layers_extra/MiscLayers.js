@@ -24,6 +24,13 @@ addLayer("MISC", {
     row: "side",
     layerShown() {return true},
     tabFormat: {
+        "SAVEBANK": {
+            embedLayer: "SaveBank",
+            buttonStyle: {
+                "color": "#b4b4b4",
+                "border": "2px solid #b4b4b4",
+            },
+        },
         "Minigames": {
             embedLayer: "MiniGames",
             buttonStyle: {
@@ -66,13 +73,6 @@ addLayer("MiniGames", {
     row: "side",
     layerShown() {return false},
     tabFormat: {
-        "SAVEBANK": {
-            embedLayer: "SaveBank",
-            buttonStyle: {
-                "color": "#b4b4b4",
-                "border": "2px solid #b4b4b4",
-            },
-        },
         "Minigame Settings": {
             embedLayer: "MiniSettings",
             buttonStyle: {
@@ -94,8 +94,22 @@ addLayer("MiniGames", {
                 "border": "2px solid #b4b4b4",
             },
         },
+        "Minigame 3": {
+            embedLayer: "MiniGame3",
+            buttonStyle: {
+                "color": "#b4b4b4",
+                "border": "2px solid #b4b4b4",
+            },
+        },
         "Community Tree": {
             embedLayer: "ComTree",
+            buttonStyle: {
+                "color": "#b4b4b4",
+                "border": "2px solid #b4b4b4",
+            },
+        },
+        "Alternate Game": {
+            embedLayer: "AltGame",
             buttonStyle: {
                 "color": "#b4b4b4",
                 "border": "2px solid #b4b4b4",
@@ -149,6 +163,8 @@ addLayer("MiniSettings", {
         Mini1: false,
         Mini2: false,
         Mini2M: false,
+        Mini3: false,
+        AltGame: false,
         Comm: false,
     }},
     color: "#b4b4b4",
@@ -203,10 +219,26 @@ addLayer("MiniSettings", {
             canClick: true,
         },
         31: {
+            title: "Disable Minigame 3",
+            display() {return player[this.layer].Mini3},
+            onClick() {
+                player[this.layer].Mini3 = !player[this.layer].Mini3
+            },
+            canClick: true,
+        },
+        41: {
             title: "Disable Community Tree",
             display() {return player[this.layer].Comm},
             onClick() {
                 player[this.layer].Comm = !player[this.layer].Comm
+            },
+            canClick: true,
+        },
+        42: {
+            title: "Disable Alternate Game",
+            display() {return player[this.layer].AltGame},
+            onClick() {
+                player[this.layer].AltGame = !player[this.layer].AltGame
             },
             canClick: true,
         },
@@ -223,6 +255,7 @@ addLayer("SaveBank", {
 		SavestateMain: {1: new Decimal(-1)},
 		SavestateMini1: {1: new Decimal(-1)},
 		SavestateMini2: {1: new Decimal(-1)},
+		SavestateMini3: {1: new Decimal(-1)},
     }},
     color: "#b4b4b4",
     requires: new Decimal(1e1000),

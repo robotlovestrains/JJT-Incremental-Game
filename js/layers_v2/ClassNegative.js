@@ -33,6 +33,10 @@ addLayer("TFirDRM", {
         mult = mult.times(buyableEffect(this.layer, 1071))
         mult = mult.times(buyableEffect(this.layer, 1072))
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         return mult
     },
@@ -748,13 +752,17 @@ addLayer("TLGRM", {
         mult = mult.times(player['SKIPRM'].layerEffect)
         if(hasMilestone(this.layer, 11)) mult = mult.times(player['SKIPRM'].layerEffect.pow(-1))
         if(getBuyableAmount('RTFRM', 31).gte(1)) mult = mult.times(player['SKIPRM'].layerEffect.pow(player[this.layer].points.pow(-1)))
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         // softcap
         if(player[this.layer].points.gte(16)) mult = mult.times(new Decimal(1000).pow(player[this.layer].points.add(-15).times(4).pow(1.15)))
         if(player[this.layer].points.gte(20)) mult = mult.times(1e10)
-        if(player[this.layer].points.gte(24)) mult = mult.times(1e10)
+        if(player[this.layer].points.gte(24)) mult = mult.times(1e30)
             
-        if(player[this.layer].points.gte(24)) return new Decimal(0)
+        //if(player[this.layer].points.gte(24)) return new Decimal(0)
 
         return mult
     },
@@ -781,7 +789,7 @@ addLayer("TLGRM", {
                 "blank",
                 ["display-text",
                     function() { return 'You have ' + format(player[this.layer].points) + ' The Lower Gap (TLG)' },
-                    { "color": "#004600", "font-size": "24px" }],
+                    { "color": "#e7fde8", "font-size": "24px" }],
                 "blank",
                 "prestige-button",
                 "blank",
@@ -840,7 +848,7 @@ addLayer("TLGRM", {
         },
         8: {
             requirementDescription: "9 TLG",
-            effectDescription: "I would Like to add a Difficulty but this is the First Side and it has like nothing usefull so x1.5 Skil per TLG",
+            effectDescription: "I would Like to add a Difficulty but this is the First Side and it has like nothing usefull so x1.5 Skill per TLG",
             done() { return player[this.layer].points.gte(9) },
             unlocked() {return hasMilestone(this.layer, this.id)},
             tooltip() {return "x"+format(new Decimal(1.5).pow(player[this.layer].points))}
@@ -931,8 +939,26 @@ addLayer("TLGRM", {
         },
         23: {
             requirementDescription: "24 TLG",
-            effectDescription: "Unlock Vintage and x1e10 TLG Requirement again (ENDGAME And Make TLG Unobtainable For now)",
+            effectDescription: "Unlock Vintage and x1e30 TLG Requirement",
             done() { return player[this.layer].points.gte(24) },
+            unlocked() {return hasMilestone(this.layer, this.id)},
+        },
+        24: {
+            requirementDescription: "25 TLG",
+            effectDescription: "Ya Just Another Sub-Difficulty So x1e15 Skill again and Autogain 25% of MSL → WSM and Remove Thier Reset Button",
+            done() { return player[this.layer].points.gte(25) },
+            unlocked() {return hasMilestone(this.layer, this.id)},
+        },
+        25: {
+            requirementDescription: "26 TLG",
+            effectDescription: "Unlock Just Air and ITW Resets Nothing",
+            done() { return player[this.layer].points.gte(26) },
+            unlocked() {return hasMilestone(this.layer, this.id)},
+        },
+        26: {
+            requirementDescription: "27 TLG",
+            effectDescription: "Unlock Rebirth (Yes the Name) [ENDGAME]",
+            done() { return player[this.layer].points.gte(27) },
             unlocked() {return hasMilestone(this.layer, this.id)},
         },
     },
@@ -961,6 +987,10 @@ addLayer("NEGRM", {
         mult = mult.times(buyableEffect('FLNRM', 41)[2])
         mult = mult.times(buyableEffect('TESRM', 11))
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
         
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -1265,7 +1295,7 @@ addLayer("NEGRM", {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             purchaseLimit: new Decimal(1),
-            unlocked() {return getBuyableAmount(this.layer, 51).gte(1) && (inChallenge('ITWRM', 21) || inChallenge('ITWRM', 22) || inChallenge('ITWRM', 91))},
+            unlocked() {return getBuyableAmount(this.layer, 51).gte(1) && (inChallenge('ITWRM', 21) || inChallenge('ITWRM', 22) || inChallenge('ITWRM', 91)) && !hasMilestone('TLGRM', 25)},
         },
     },
     clickables: {
@@ -1353,6 +1383,11 @@ addLayer("CSHRM", {
         mult = mult.times(buyableEffect('TESRM', 11).pow(-1))
         mult = mult.times(player['MULTRM'].layerEffect.pow(-1))
         if(getBuyableAmount('WINRM', 21).gte(1)) mult = mult.times(buyableEffect('WINRM', 21).pow(-1))
+        if(getBuyableAmount('VTGRM', 31).gte(1)) mult = mult.times(player['MSLRM'].timeEffecte.pow(-1))
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -1437,31 +1472,31 @@ addLayer("CSHRM", {
         4: {
             requirementDescription: "6 Ca$h",
             effectDescription() {return "x1e10 Skill"},
-            done() { return player[this.layer].points.gte(6) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 1) },
+            done() { return player[this.layer].points.gte(6) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 1) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) == 1)}
         },
         5: {
             requirementDescription: "7 Ca$h",
             effectDescription() {return "x1e10 Skill again and x1,000 UIP, AUI and UUP"},
-            done() { return player[this.layer].points.gte(7) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 1) },
+            done() { return player[this.layer].points.gte(7) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 1) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 1)}
         },
         6: {
             requirementDescription: "4 Ca$h",
             effectDescription() {return "x1e25 Skill"},
-            done() { return player[this.layer].points.gte(4) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2) },
+            done() { return player[this.layer].points.gte(4) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2)}
         },
         7: {
             requirementDescription: "6 Ca$h again",
             effectDescription() {return "FLN Levels Don't Reset Upgrades and x1,000 'A'"},
-            done() { return player[this.layer].points.gte(6) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2) },
+            done() { return player[this.layer].points.gte(6) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2)}
         },
         8: {
             requirementDescription: "2 Ca$h",
             effectDescription() {return "+100 Base Skill gain and x1e20 Skill gain"},
-            done() { return player[this.layer].points.gte(2) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 3) },
+            done() { return player[this.layer].points.gte(2) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 3)  && !hasMilestone('TLGRM', 25)},
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 3)}
         },
     },
@@ -1474,6 +1509,9 @@ addLayer("CSHRM", {
             effect() { return new Decimal(0.5).times(getBuyableAmount(this.layer, this.id)).add(1).times(new Decimal(1.1).pow(new Decimal.floor(getBuyableAmount(this.layer, this.id).times(1/10)))) },
             buy() {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
         },
     },
@@ -1519,6 +1557,10 @@ addLayer("UIPRM", {
         mult = mult.times(buyableEffect('TESRM', 11))
         if(hasMilestone('CSHRM', 5)) mult = mult.times(1e3)
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -1629,6 +1671,9 @@ addLayer("UIPRM", {
             buy() {
                 if(!hasChallenge('ITWRM', 31)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit() {return new Decimal(100).add(buyableEffect(this.layer, 21))},
         },
@@ -1641,6 +1686,9 @@ addLayer("UIPRM", {
             buy() {
                 if(!hasChallenge('ITWRM', 31)) player[this.layer].pointsB = player[this.layer].pointsB.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit() {return new Decimal(100).add(buyableEffect(this.layer, 21))},
         },
@@ -1653,6 +1701,9 @@ addLayer("UIPRM", {
             buy() {
                 if(!hasChallenge('ITWRM', 31)) player[this.layer].pointsC = player[this.layer].pointsC.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit() {return new Decimal(100).add(buyableEffect(this.layer, 21))},
         },
@@ -1665,6 +1716,9 @@ addLayer("UIPRM", {
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit: new Decimal(90),
             unlocked() {return inChallenge('ITWRM', 31) || hasChallenge('ITWRM', 31)}
@@ -1678,6 +1732,9 @@ addLayer("UIPRM", {
             buy() {
                 player[this.layer].pointsB = player[this.layer].pointsB.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit: new Decimal(100),
             unlocked() {return inChallenge('ITWRM', 31) || hasChallenge('ITWRM', 31)}
@@ -1691,6 +1748,9 @@ addLayer("UIPRM", {
             buy() {
                 player[this.layer].pointsC = player[this.layer].pointsC.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit: new Decimal(100),
             unlocked() {return inChallenge('ITWRM', 31) || hasChallenge('ITWRM', 31)}
@@ -1765,6 +1825,10 @@ addLayer("FLNRM", {
         mult = mult.times(buyableEffect(this.layer, 61))
         mult = mult.times(buyableEffect('TESRM', 11))
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 32) || (hasChallenge('ITWRM', 32) && player['ITWRM'].ActiveChallenge)) mult = mult.times(1e3)
 
@@ -2025,7 +2089,7 @@ addLayer("FLNRM", {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
                 player[this.layer].BUpgrades = player[this.layer].BUpgrades.add(1)
             },
-            unlocked() {return (getBuyableAmount(this.layer, 71).gte(1) || getBuyableAmount(this.layer, 71).gte(1)) && inChallenge('ITWRM', 91)},
+            unlocked() {return (getBuyableAmount(this.layer, 71).gte(1) || getBuyableAmount(this.layer, 71).gte(1)) && inChallenge('ITWRM', 91) && !hasMilestone('TLGRM', 25)},
             branches: [],
         },
     },
@@ -2049,7 +2113,7 @@ addLayer("FLNRM", {
         3: {
             requirementDescription: "Level 3 again!",
             effectDescription() {return "Root XST Requirement by 2"},
-            done() { return player[this.layer].level.gte(3) && inChallenge('ITWRM', 91) },
+            done() { return player[this.layer].level.gte(3) && inChallenge('ITWRM', 91) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91)}
         },
     },
@@ -2129,6 +2193,10 @@ addLayer("TESRM", {
 
         mult = mult.times(buyableEffect(this.layer, 11))
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -2229,6 +2297,9 @@ addLayer("TESRM", {
             buy() {
                 if(getBuyableAmount('RLXRM', 31).lt(1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit() {
                 let limit = new Decimal(150)
@@ -2269,6 +2340,7 @@ addLayer("ARM", {
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
+        BuyTotal: new Decimal(0),
     }},
     color: "#ff0000",
     requires: new Decimal(10e12),
@@ -2280,7 +2352,7 @@ addLayer("ARM", {
     gainMult() {
         mult = new Decimal(1)
 
-        if(hasMilestone('ДARM', 2)) mult = mult.times(new Decimal(1.05).pow(player['ДARM'].points))
+        if(hasMilestone('ДARM', 2)) mult = mult.times(new Decimal.min(new Decimal(1.05).pow(player[this.layer].points), new Decimal(1e9)))
         if(hasChallenge('ITWRM', 51)) mult = mult.times(1e3)
         if(hasMilestone('CSHRM', 5)) mult = mult.times(1e3)
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
@@ -2369,6 +2441,9 @@ addLayer("ARM", {
             buy() {
                 if(!hasMilestone('ДARM', 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
         },
         12: {
@@ -2380,6 +2455,9 @@ addLayer("ARM", {
             buy() {
                 if(!hasMilestone('ДARM', 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit: 25,
             unlocked() {return getBuyableAmount(this.layer, 11).gte(10)}
@@ -2393,6 +2471,11 @@ addLayer("ARM", {
             buy() {
                 if(!hasMilestone('ДARM', 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
             unlocked() {return getBuyableAmount(this.layer, 12).gte(10)}
         },
@@ -2405,6 +2488,11 @@ addLayer("ARM", {
             buy() {
                 if(!hasMilestone('ДARM', 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
             unlocked() {return getBuyableAmount(this.layer, 13).gte(10)}
         },
@@ -2417,6 +2505,9 @@ addLayer("ARM", {
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             purchaseLimit: 5,
             unlocked() {return getBuyableAmount(this.layer, 14).gte(10)}
@@ -2440,6 +2531,9 @@ addLayer("ARM", {
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost())){
+                    this.buy();
+                }
             },
             unlocked() {return getBuyableAmount(this.layer, 21).gte(5)}
         }
@@ -2499,6 +2593,11 @@ addLayer("ДARM", {
     exponent: 0.5,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -2525,6 +2624,11 @@ addLayer("ДARM", {
         let auto = false
         if(getBuyableAmount('RTFRM', 21).gte(1)) auto = true
         return auto
+    },
+    canBuyMax() {
+        let MaxBuy = false
+        if(getBuyableAmount('VTGRM', 11).gte(1)) MaxBuy = true
+        return MaxBuy
     },
     infoboxes: {
         1: {
@@ -2566,9 +2670,9 @@ addLayer("ДARM", {
         },
         2: {
             requirementDescription: "360 ДА",
-            effectDescription: "x1.05 'A' Per ДА",
+            effectDescription: "x1.05 'A' Per ДА Cap: 1e9",
             done() { return (player[this.layer].points.gte(360) && getBuyableAmount('RTFRM', 51).gte(1)) || hasMilestone('ITWRM', 8) },
-            tooltip() {return "x"+format(new Decimal(1.05).pow(player[this.layer].points))},
+            tooltip() {return "x"+format(new Decimal.min(new Decimal(1.05).pow(player[this.layer].points), new Decimal(1e9)))},
             unlocked() {return (hasMilestone(this.layer, 1) && getBuyableAmount('RTFRM', 51).gte(1)) || hasMilestone(this.layer, this.id)},
         }
     },
@@ -2608,6 +2712,10 @@ addLayer("XSTRM", {
         mult = new Decimal(1)
 
         if(hasMilestone('ITWRM', 9)) mult = mult.times(new Decimal(10).pow(player['XSTRM'].points.times(1/100).cbrt()).pow(-1))
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -2639,6 +2747,11 @@ addLayer("XSTRM", {
         let resetNothing = false
         if(hasMilestone(this.layer, 4)) resetNothing = true
         return resetNothing
+    },
+    canBuyMax() {
+        let MaxBuy = false
+        if(getBuyableAmount('VTGRM', 11).gte(1)) MaxBuy = true
+        return MaxBuy
     },
     infoboxes: {
         1: {
@@ -2696,19 +2809,19 @@ addLayer("XSTRM", {
         5: {
             requirementDescription: "8 Exist What!",
             effectDescription: "x1e10 Skill",
-            done() { return player[this.layer].points.gte(8) && inChallenge('ITWRM', 91) },
+            done() { return player[this.layer].points.gte(8) && inChallenge('ITWRM', 91) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91)},
         },
         6: {
             requirementDescription: "100 Exist",
             effectDescription: "x1e10 Skill again",
-            done() { return player[this.layer].points.gte(100) && inChallenge('ITWRM', 91) },
+            done() { return player[this.layer].points.gte(100) && inChallenge('ITWRM', 91) && !hasMilestone('TLGRM', 25) },
             unlocked() {return inChallenge('ITWRM', 91) && hasMilestone(this.layer, 5)},
         },
         7: {
             requirementDescription: "25 Exist",
             effectDescription: "x1e25 Skill and x100 RLX",
-            done() { return player[this.layer].points.gte(25) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2)},
+            done() { return player[this.layer].points.gte(25) && inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2) && !hasMilestone('TLGRM', 25)},
             unlocked() {return inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) >= 2)},
         },
     },
@@ -2775,6 +2888,10 @@ addLayer("RLXRM", {
 
         if(hasMilestone('XSTRM', 7)) mult = mult.times(100)
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -2957,6 +3074,11 @@ addLayer("MULTRM", {
     roundUpCost: true,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(player['ITWRM'].ActiveChallenge) mult = new Decimal(0)
 
@@ -3059,6 +3181,10 @@ addLayer("SKIPRM", {
         mult = new Decimal(1)
         
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -3181,8 +3307,8 @@ addLayer("SKIPRM", {
         effect = new Decimal(1).times(player[this.layer].points.add(1).pow(1.25));
         player[this.layer].layerEffectb = effect;
         effect = new Decimal(1).times(player[this.layer].points.add(1).pow(0.5)).pow(-1);
-        if(inChallenge('ITWRM', 91) && challengeCompletions('ITWRM', 91) >= 1) player[this.layer].layerEffectc = effect;
-        if(!inChallenge('ITWRM', 91) || challengeCompletions('ITWRM', 91) == 0) player[this.layer].layerEffectc = new Decimal(1);
+        if(inChallenge('ITWRM', 91) && challengeCompletions('ITWRM', 91) >= 1 && !hasMilestone('TLGRM', 25)) player[this.layer].layerEffectc = effect;
+        if(!inChallenge('ITWRM', 91) || challengeCompletions('ITWRM', 91) == 0 || hasMilestone('ITWRM', 25)) player[this.layer].layerEffectc = new Decimal(1);
     },
 })
 
@@ -3205,6 +3331,10 @@ addLayer("RTFRM", {
         mult = new Decimal(1)
         
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -3409,6 +3539,7 @@ addLayer("IFDRM", {
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
+		BuyTotal: new Decimal(0),
     }},
     color: "#ffffff",
     requires: new Decimal(0),
@@ -3442,6 +3573,10 @@ addLayer("IFDRM", {
         if(hasMilestone('ITWRM', 1)) mult = mult.times(5)
         if(hasMilestone('ITWRM', 12)) mult = mult.times(1e6)
         if(getBuyableAmount('BSGRM', 11).gte(1)) mult = mult.times(player['MSLRM'].timeEffectd)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 72)) mult = mult.times(1e-6)
         if(inChallenge('ITWRM', 81)) mult = mult.times(1e-3)
@@ -3538,6 +3673,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 0)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         12: {
@@ -3549,6 +3689,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 0)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         13: {
@@ -3560,6 +3705,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 0)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         21: {
@@ -3571,6 +3721,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         22: {
@@ -3582,6 +3737,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         23: {
@@ -3593,6 +3753,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 1)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         31: {
@@ -3604,6 +3769,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 2)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         32: {
@@ -3615,6 +3785,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 2)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         33: {
@@ -3626,6 +3801,11 @@ addLayer("IFDRM", {
             buy() {
                 if(!hasMilestone(this.layer, 2)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+                if(getBuyableAmount('VTGRM', 21).gte(1) && player[this.layer].points.gte(this.cost()) && player[this.layer].BuyTotal.lt(100)){
+                    player[this.layer].BuyTotal = player[this.layer].BuyTotal.add(1)
+                    this.buy();
+                }
+                player[this.layer].BuyTotal = new Decimal(0)
             },
         },
         41: {
@@ -3738,6 +3918,11 @@ addLayer("IFERM", {
     exponent: 0,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -3774,6 +3959,11 @@ addLayer("IFERM", {
         if(inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) == 4)) auto = false
 
         return auto
+    },
+    canBuyMax() {
+        let MaxBuy = false
+        if(getBuyableAmount('VTGRM', 11).gte(1)) MaxBuy = true
+        return MaxBuy
     },
     infoboxes: {
         1: {
@@ -3880,6 +4070,11 @@ addLayer("IFTRM", {
     exponent: 1.05,
     gainMult() {
         mult = new Decimal(1)
+        
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(inChallenge('ITWRM', 11)) mult = new Decimal(0)
         if(inChallenge('ITWRM', 12)) mult = new Decimal(0)
@@ -3916,6 +4111,11 @@ addLayer("IFTRM", {
         if(inChallenge('ITWRM', 91) && (challengeCompletions('ITWRM', 91) == 4)) auto = false
 
         return auto
+    },
+    canBuyMax() {
+        let MaxBuy = false
+        if(getBuyableAmount('VTGRM', 11).gte(1)) MaxBuy = true
+        return MaxBuy
     },
     infoboxes: {
         1: {
@@ -4022,6 +4222,10 @@ addLayer("ITWRM", {
         mult = new Decimal(1)
 
         if(hasChallenge(this.layer, 62)) mult = mult.times(player['SKIPRM'].layerEffect)
+	    if(getBuyableAmount('JARRM', 11).gte(1)) mult = mult.times(10)
+	    if(getBuyableAmount('JARRM', 21).gte(1)) mult = mult.times(buyableEffect('JARRM', 21))
+	    if(getBuyableAmount('JARRM', 31).gte(1)) mult = mult.times(buyableEffect('JARRM', 31))
+	    if(getBuyableAmount('JARRM', 61).gte(1)) mult = mult.times(buyableEffect('JARRM', 61))
 
         if(hasMilestone(this.layer, 16)) mult = new Decimal(0)
 
@@ -4048,6 +4252,7 @@ addLayer("ITWRM", {
         if(hasMilestone('TLGRM', 21)) auto = true
         return auto
     },
+    resetsNothing() {return hasMilestone('TLGRM', 25)},
     resetDescription: "Reset All of Class -1 exept This Layer For ",
     tabFormat: {
         "Milestones": {
@@ -4449,7 +4654,7 @@ addLayer("ITWRM", {
             onExit() {
                 player[this.layer].ActiveChallenge = false
             },
-            canComplete: function() {return player.points.gte(new Decimal(1e25).times(player['SKIPRM'].layerEffectc)) || (hasMilestone('TLGRM', 20) && challengeCompletions(this.layer, this.id) == 0) || (hasMilestone('TLGRM', 21) && challengeCompletions(this.layer, this.id) == 1) || (hasMilestone('TLGRM', 22) && challengeCompletions(this.layer, this.id) == 2)},
+            canComplete: function() {return player.points.gte(new Decimal(1e25).times(player['SKIPRM'].layerEffectc)) || (hasMilestone('TLGRM', 20) && challengeCompletions(this.layer, this.id) == 0) || (hasMilestone('TLGRM', 21) && challengeCompletions(this.layer, this.id) == 1) || (hasMilestone('TLGRM', 22) && challengeCompletions(this.layer, this.id) == 2) || (hasMilestone('TLGRM', 23) && challengeCompletions(this.layer, this.id) == 3) || (hasMilestone('TLGRM', 24) && challengeCompletions(this.layer, this.id) == 4)},
             completionLimit: 5,
             unlocked() {return hasMilestone(this.layer, 16)},
         },
@@ -4489,8 +4694,8 @@ addLayer("PECRM", {
         "Ca$h": {
             embedLayer: "CSHRM",
             buttonStyle: {
-                "color": "#21671f",
-                "border": "2px solid #49d845",
+                "color": "#49d845",
+                "border": "2px solid #21671f",
             },
         },
         "Multi": {
@@ -4550,8 +4755,8 @@ addLayer("ClassNeg", {
         "UIP": {
             embedLayer: "UIPRM",
             buttonStyle: {
-                "color": "#580C72",
-                "border": "2px solid #b900fc",
+                "color": "#b900fc",
+                "border": "2px solid #580C72",
             },
         },
         "FLN": {
