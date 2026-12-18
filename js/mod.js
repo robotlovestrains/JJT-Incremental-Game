@@ -24,15 +24,21 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.6"
+let value = "14.7"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 7",
+	name: "Christmas Time PT. 8",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>vAlpha 14.7 Christmas PT. 8</h3><br>
+		- Added a New Layer<br>
+		- Changed Upgrade Descriptions to Be more accurate<br>
+		- Maybe more Changes that are minor<br>
+		(I love when github updates break)
+		<br>
 	<h3>vAlpha 14.6 Christmas PT. 7</h3><br>
 		- Added a New Layer<br>
 		- Made Some QoL Code Changes (All Related to Desabling Milestones and Buyable Effects)<br>

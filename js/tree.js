@@ -22,7 +22,7 @@ addLayer("tree-tab", {
         function() { return 'You have <b>' + format(player.points) + '</b> ' + modInfo.pointsName },
         { "color": "#ffffff", "font-size": "24px" }],
         ["display-text",
-        function() { return '(' + format(getPointGen().times(1/100)) + '/sec)' },
+        function() { return '(' + format(getPointGen()) + '/sec)' },
         { "color": "#ffffff", "font-size": "16px" }],
         "blank",
         "blank",
