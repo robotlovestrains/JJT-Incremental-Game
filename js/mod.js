@@ -24,15 +24,21 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.8"
+let value = "14.9"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 9",
+	name: "Christmas Time PT. 10 (#IJustChangedSetup)",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+	<h3>Christmas Time PT. 10 (#IJustChangedSetup)</h3><br>
+		- Added a New Layer<br>
+		- Changed the Day nine Requirement to 1e15,000<br>
+		- Made The Christmas Event Possible to CD7<br>
+		Sorry for the players not Playing<br>
+		<br>
 	<h3>vAlpha 14.8 Christmas PT. 9 (The Inflation Update)</h3><br>
 		- Added a New Layer<br>
 		- Fixed a layer Reseting Breaking Infinity<br>

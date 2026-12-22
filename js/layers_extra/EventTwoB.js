@@ -34,7 +34,7 @@ addLayer("Christmasv2", {
         function() { if(player["PTNew"].start) return '(' + format(getResetGain("PTNew").times(1/100)) + '/sec)' },
         { "color": "#ffffff", "font-size": "16px" }],
         ["tree", {0: {0: "PTNew"}}],
-        ["tree", {0: {0: "CD1New"}, 1: {1: "CD2New", 2: "CD3New"}, 2: {1: "CD4New", 2: "CD5New", 3: "CD6New"}, 3: {1: "CD7New", 2: "CD8New", 3: "CD9New", 4: "blank"}}],
+        ["tree", {0: {0: "CD1New"}, 1: {1: "CD2New", 2: "CD3New"}, 2: {1: "CD4New", 2: "CD5New", 3: "CD6New"}, 3: {1: "CD7New", 2: "CD8New", 3: "CD9New", 4: "CD10New"}}],
         ["display-text",
         function() { 
             if(player["PTNew"].points.lt(5e3)) return 'Day 1 ENDGAME: 5,000 Pratice Time'
@@ -45,7 +45,8 @@ addLayer("Christmasv2", {
             if(player["PTNew"].points.lt(1e125)) return 'Day 6 ENDGAME: 1e125 Pratice Time'
             if(player["PTNew"].points.lt(1e185)) return 'Day 7 ENDGAME: 1e185 Pratice Time'
             if(player["PTNew"].points.lt(1e249)) return 'Day 8 ENDGAME: 1e249 Pratice Time'
-            if(player["PTNew"].points.lt("e10000")) return 'Day 9 ENDGAME: 1e10,000 Pratice Time (Inflation Time)'
+            if(player["PTNew"].points.lt("e15000")) return 'Day 9 ENDGAME: 1e15,000 Pratice Time (Inflation Time)'
+            if(player["PTNew"].points.lt("e43000")) return 'Day 10 ENDGAME: 1e43,000 Pratice Time (Inflation Time PT 2)'
             return 'Congratulations! You have reached the end and beaten this Update, but for now...'
         },
         { "color": "#ededed", "font-size": "24px" }],
@@ -153,11 +154,17 @@ addLayer("PTNew", {
         if(hasMilestone("CD8New", 4)) mult = mult.times(1e3)
 
         if(getBuyableAmount("CD9New", 11).gte(1)) mult = mult.times(buyableEffect("CD9New", 11))
+        
+        if(hasChallenge("CD10New", 44)) mult = mult.times("e5000")
 
         // Exp
         let Exp = new Decimal(1)
 
         if(hasChallenge("CD3New", 33)) Exp = Exp.times(1.05)
+
+        if(hasUpgrade("CD7New", 1033)) Exp = Exp.times(1.05)
+        
+        if(hasChallenge("CD10New", 43)) Exp = Exp.times(1.05)
 
         if(inChallenge("CD3New", 11) || inChallenge("CD3New", 22) || inChallenge("CD6New", 11) || inChallenge("CD6New", 21) || inChallenge("CD6New", 22) || inChallenge("CD6New", 31) || inChallenge("CD6New", 32) || inChallenge("CD6New", 33) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42)) Exp = Exp.times(0.5)
         if(inChallenge("CD3New", 42)) Exp = Exp.times(0.1)
@@ -167,8 +174,6 @@ addLayer("PTNew", {
         if(inChallenge("CD6New", 33)) Exp = Exp.times(0.5)
         if(inChallenge("CD6New", 33)) Exp = Exp.times(0.5)
         if(inChallenge("CD6New", 33)) Exp = Exp.times(0.5)
-
-        if(hasUpgrade("CD7New", 1033)) Exp = Exp.times(1.05)
 
         // Raw
         let Raw = new Decimal(0)
@@ -322,9 +327,16 @@ addLayer("CD1New", {
         if(hasMilestone("CD8New", 19)) mult = mult.times(10e9)
 
         if(getBuyableAmount("CD9New", 22).gte(1)) mult = mult.times(buyableEffect("CD9New", 22))
+            
+        if(hasChallenge("CD10New", 11)) mult = mult.times("e500")
+        if(hasChallenge("CD10New", 22)) mult = mult.times("e1000")
+        if(hasChallenge("CD10New", 33)) mult = mult.times("e5000")
+        if(hasChallenge("CD10New", 44)) mult = mult.times("e5000")
 
         // Exp
         let Exp = new Decimal(1)
+        
+        if(hasChallenge("CD10New", 42)) Exp = Exp.times(1.05)
 
         if(inChallenge("CD3New", 11) || inChallenge("CD3New", 22) || inChallenge("CD6New", 22) || inChallenge("CD6New", 32) || inChallenge("CD6New", 33) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42)) Exp = Exp.times(0.5)
         if(inChallenge("CD3New", 31) || inChallenge("CD3New", 32)) Exp = Exp.times(0.25)
@@ -350,13 +362,14 @@ addLayer("CD1New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].start},
-    branches: ["CD2New", "CD3New", "CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New"],
+    deactivated() {return inChallenge("CD10New", 21) || inChallenge("CD10New", 22) || inChallenge("CD10New", 31) || inChallenge("CD10New", 32) || inChallenge("CD10New", 33) || inChallenge("CD10New", 42) || inChallenge("CD10New", 44)},
+    branches: ["CD2New", "CD3New", "CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New", "CD10New"],
     passiveGeneration() {
         let Gen = new Decimal(0)
         
         if(hasMilestone("CD2New", 6)) Gen = Gen.add(0.01)
         if(hasMilestone("CD2New", 8)) Gen = Gen.add(0.04)
-        if(hasMilestone("CD5New", 0)) Gen = Gen.add(0.20)
+        if(hasMilestone("CD5New", 0) || inChallenge("CD10New", 11)) Gen = Gen.add(0.20)
         if(hasMilestone("CD5New", 4)) Gen = Gen.add(0.25)
         if(hasMilestone("CD5New", 5)) Gen = Gen.add(0.5)
 
@@ -396,7 +409,7 @@ addLayer("CD1New", {
         },
         4: {
             title: "Your Fourth Verse",
-            body() { return "You Feal like it's Repetitive." },
+            body() { return "You Feel like it's Repetitive." },
         },
         5: {
             title: "Your Fifth Verse",
@@ -458,7 +471,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasMilestone("CD2New", 3)},
+            unlocked() {return hasMilestone("CD2New", 3) || inChallenge("CD10New", 11)},
         },
         "Third Upgrade Tree": {
             content: [
@@ -479,7 +492,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasChallenge("CD3New", 11)},
+            unlocked() {return hasChallenge("CD3New", 11) || inChallenge("CD10New", 11)},
         },
         "Fourth Upgrade Tree": {
             content: [
@@ -502,7 +515,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return getBuyableAmount("CD4New", 31).gte(4)},
+            unlocked() {return getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 11)},
         },
         "Fifth Upgrade Tree": {
             content: [
@@ -525,7 +538,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasMilestone("CD5New", 0)},
+            unlocked() {return hasMilestone("CD5New", 0) || inChallenge("CD10New", 11)},
         },
         "Sixth Upgrade Tree": {
             content: [
@@ -546,7 +559,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasChallenge("CD6New", 11)},
+            unlocked() {return hasChallenge("CD6New", 11) || inChallenge("CD10New", 11)},
         },
         "Seventh Upgrade Tree": {
             content: [
@@ -567,7 +580,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasUpgrade("CD7New", 41)},
+            unlocked() {return hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11)},
         },
         "Eighth Upgrade Tree": {
             content: [
@@ -588,7 +601,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasMilestone("CD8New", 4)},
+            unlocked() {return hasMilestone("CD8New", 4) || inChallenge("CD10New", 11)},
         },
         "Ninth Upgrade Tree": {
             content: [
@@ -609,7 +622,7 @@ addLayer("CD1New", {
                 "blank",
                 "blank",
             ],
-            unlocked() {return hasMilestone("CD8New", 10)},
+            unlocked() {return hasMilestone("CD8New", 10) || inChallenge("CD10New", 11)},
         },
     },
     upgrades: {
@@ -802,7 +815,7 @@ addLayer("CD1New", {
                 return "x2.22 Pratice Time Gain"
             },
             cost: new Decimal(200e3),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1021],
         },
         1021: {
@@ -812,7 +825,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(200e3),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1022],
         },
         1022: {
@@ -822,7 +835,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(500e3),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1031],
         },
         1031: {
@@ -854,7 +867,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10e6),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1032],
         },
         1032: {
@@ -886,7 +899,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e9),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1033],
         },
         1033: {
@@ -918,7 +931,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(25e9),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1041],
         },
         1041: {
@@ -927,7 +940,7 @@ addLayer("CD1New", {
                 return "???"
             },
             description() {
-                if(hasUpgrade(this.layer, 1033)) return "CD2 Boosts CD1 Upgrades #A4's, #A5's, and #A6's Boost at a Reduced Rate"
+                if(hasUpgrade(this.layer, 1033)) return "CD2 Boosts CD1 Upgrades #A4's, #A5's, and #A6's Boosts"
                 return "Locked"
             },
             effect() {
@@ -948,7 +961,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10e12),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1042],
         },
         1042: {
@@ -980,7 +993,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10e12),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1043],
         },
         1043: {
@@ -1014,7 +1027,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10e18),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1044],
         },
         1044: {
@@ -1048,7 +1061,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10e18),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1051],
         },
         1051: {
@@ -1061,7 +1074,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(10e18),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1052],
         },
         1052: {
@@ -1074,7 +1087,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(100e18),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1053],
         },
         1053: {
@@ -1087,7 +1100,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(50e21),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1054],
         },
         1054: {
@@ -1100,7 +1113,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(2e24),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1055],
         },
         1055: {
@@ -1113,7 +1126,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(100e24),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1061],
         },
         1061: {
@@ -1126,7 +1139,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(5e27),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1062],
         },
         1062: {
@@ -1139,7 +1152,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(10e27),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1063],
         },
         1063: {
@@ -1152,7 +1165,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(20e27),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1064],
         },
         1064: {
@@ -1165,7 +1178,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(50e27),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1065],
         },
         1065: {
@@ -1178,7 +1191,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(200e27),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1066],
         },
         1066: {
@@ -1191,7 +1204,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e30),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1071],
         },
         1071: {
@@ -1225,7 +1238,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(2e30),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1072],
         },
         1072: {
@@ -1259,7 +1272,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(2e30),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1081],
         },
         1081: {
@@ -1272,7 +1285,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(2e30),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1082],
         },
         1082: {
@@ -1285,7 +1298,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(300e30),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD2New", 3)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD2New", 3) || inChallenge("CD10New", 11))},
             branches: [1082],
         },
         2011: {
@@ -1294,7 +1307,7 @@ addLayer("CD1New", {
                 return "x1.5 Pratice Time Gain"
             },
             cost: new Decimal(1),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2021],
         },
         2021: {
@@ -1304,7 +1317,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2022],
         },
         2022: {
@@ -1314,7 +1327,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(2),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2031],
         },
         2031: {
@@ -1344,7 +1357,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(2),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2032],
         },
         2032: {
@@ -1374,7 +1387,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(5),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2033],
         },
         2033: {
@@ -1404,7 +1417,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(10),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2041],
         },
         2041: {
@@ -1417,7 +1430,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(25),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD3New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD3New", 11) || inChallenge("CD10New", 11))},
             branches: [2041],
         },
         3011: {
@@ -1426,7 +1439,7 @@ addLayer("CD1New", {
                 return "x1.25 Pratice Time and CD1 Gains"
             },
             cost: new Decimal(1e70),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && getBuyableAmount("CD4New", 31).gte(4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 11))},
             branches: [3021],
         },
         3021: {
@@ -1436,7 +1449,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e70),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && getBuyableAmount("CD4New", 31).gte(4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 11))},
             branches: [3022],
         },
         3022: {
@@ -1445,8 +1458,8 @@ addLayer("CD1New", {
                 if(hasUpgrade(this.layer, 3021)) return "x1.75 Pratice Time and CD1 Gains"
                 return "Locked"
             },
-            cost: new Decimal(2),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && getBuyableAmount("CD4New", 31).gte(4)},
+            cost: new Decimal(2e70),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 11))},
             branches: [3031],
         },
         3031: {
@@ -1458,8 +1471,8 @@ addLayer("CD1New", {
                 if(hasUpgrade(this.layer, 3022)) return "x2 Practice Time and CD1 Gains"
                 return "Locked"
             },
-            cost: new Decimal(25),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && getBuyableAmount("CD4New", 31).gte(4)},
+            cost: new Decimal(3.33e75),
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 11))},
             branches: [3031],
         },
         4011: {
@@ -1468,7 +1481,7 @@ addLayer("CD1New", {
                 return "x2 Pratice Time Gain"
             },
             cost: new Decimal(1e98),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4021],
         },
         4021: {
@@ -1478,7 +1491,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e99),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4022],
         },
         4022: {
@@ -1488,7 +1501,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e100),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4031],
         },
         4031: {
@@ -1501,7 +1514,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e101),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4032],
         },
         4032: {
@@ -1514,7 +1527,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e101),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4033],
         },
         4033: {
@@ -1527,7 +1540,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e102),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4041],
         },
         4041: {
@@ -1540,7 +1553,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e102),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4042],
         },
         4042: {
@@ -1553,7 +1566,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e103),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4043],
         },
         4043: {
@@ -1566,7 +1579,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e105),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4044],
         },
         4044: {
@@ -1579,7 +1592,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e108),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4051],
         },
         4051: {
@@ -1611,7 +1624,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e113),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4061],
         },
         4061: {
@@ -1643,7 +1656,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e118),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD5New", 0)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD5New", 0) || inChallenge("CD10New", 11))},
             branches: [4061],
         },
         5011: {
@@ -1668,7 +1681,7 @@ addLayer("CD1New", {
                 return "x" + format(this.effect()) + " Practice Time Gain"
             },
             cost: new Decimal(1e138),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD6New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD6New", 11) || inChallenge("CD10New", 11))},
             branches: [5021],
         },
         5021: {
@@ -1700,7 +1713,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e138),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD6New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD6New", 11) || inChallenge("CD10New", 11))},
             branches: [5022],
         },
         5022: {
@@ -1732,7 +1745,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e138),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD6New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD6New", 11) || inChallenge("CD10New", 11))},
             branches: [5031],
         },
         5031: {
@@ -1762,7 +1775,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e138),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasChallenge("CD6New", 11)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasChallenge("CD6New", 11) || inChallenge("CD10New", 11))},
             branches: [5031],
         },
         6011: {
@@ -1771,7 +1784,7 @@ addLayer("CD1New", {
                 return "x7.77 Pratice Time Gain"
             },
             cost: new Decimal(1e169),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6021],
         },
         6021: {
@@ -1781,7 +1794,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e172),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6022],
         },
         6022: {
@@ -1791,7 +1804,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e174),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6031],
         },
         6031: {
@@ -1804,7 +1817,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e174),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6032],
         },
         6032: {
@@ -1817,7 +1830,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e174),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6033],
         },
         6033: {
@@ -1830,7 +1843,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e180),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6041],
         },
         6041: {
@@ -1843,7 +1856,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e180),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6042],
         },
         6042: {
@@ -1856,7 +1869,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e190),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6043],
         },
         6043: {
@@ -1869,7 +1882,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e190),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6044],
         },
         6044: {
@@ -1882,7 +1895,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e108),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6051],
         },
         6051: {
@@ -1895,7 +1908,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e113),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6061],
         },
         6061: {
@@ -1908,7 +1921,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e118),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasUpgrade("CD7New", 41)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasUpgrade("CD7New", 41) || inChallenge("CD10New", 11))},
             branches: [6061],
         },
         7011: {
@@ -1932,7 +1945,7 @@ addLayer("CD1New", {
                 return "x" + format(this.effect()) + " CD1 Gain"
             },
             cost: new Decimal(1e265),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7021],
         },
         7021: {
@@ -1959,7 +1972,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e270),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7022],
         },
         7022: {
@@ -1984,7 +1997,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e272),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7031],
         },
         7031: {
@@ -2022,7 +2035,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e275),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7032],
         },
         7032: {
@@ -2050,7 +2063,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e280),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7033],
         },
         7033: {
@@ -2078,7 +2091,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e282),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7041],
         },
         7041: {
@@ -2107,7 +2120,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e292),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7042],
         },
         7042: {
@@ -2135,7 +2148,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e292),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7043],
         },
         7043: {
@@ -2164,7 +2177,7 @@ addLayer("CD1New", {
                 return ""
             },
             cost: new Decimal(1e295),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7044],
         },
         7044: {
@@ -2177,7 +2190,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e295),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7051],
         },
         7051: {
@@ -2191,7 +2204,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e297),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7061],
         },
         7061: {
@@ -2206,7 +2219,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal(1e298),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 4)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 4) || inChallenge("CD10New", 11))},
             branches: [7061],
         },
         8011: {
@@ -2227,7 +2240,7 @@ addLayer("CD1New", {
                 return "x" + format(this.effect()) + " CD1 Gain"
             },
             cost: new Decimal("e345"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8021],
         },
         8021: {
@@ -2249,7 +2262,7 @@ addLayer("CD1New", {
                 return "x" + format(this.effect()) + " CD4 Gain"
             },
             cost: new Decimal("e350"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8022],
         },
         8022: {
@@ -2271,7 +2284,7 @@ addLayer("CD1New", {
                 return "x" + format(this.effect()) + " CD7 Gain"
             },
             cost: new Decimal("e355"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8031],
         },
         8031: {
@@ -2284,7 +2297,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal("e11000"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8032],
         },
         8032: {
@@ -2297,7 +2310,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal("e11111"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8033],
         },
         8033: {
@@ -2310,7 +2323,7 @@ addLayer("CD1New", {
                 return "Locked"
             },
             cost: new Decimal("e12500"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8041],
         },
         8041: {
@@ -2326,7 +2339,7 @@ addLayer("CD1New", {
                 player["CD9New"].BrInf = true
             },
             cost: new Decimal("e13000"),
-            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && hasMilestone("CD8New", 10)},
+            canAfford() {return player[this.layer].points.gte(this.cost) && this.description() != "Locked" && (hasMilestone("CD8New", 10) || inChallenge("CD10New", 11))},
             branches: [8041],
         },
     },
@@ -2422,6 +2435,27 @@ addLayer("CD1New", {
             buyUpgrade(this.layer, 6051)
             buyUpgrade(this.layer, 6061)
         }
+        if(hasChallenge("CD10New", 44)) {
+            buyUpgrade(this.layer, 7011)
+            buyUpgrade(this.layer, 7021)
+            buyUpgrade(this.layer, 7022)
+            buyUpgrade(this.layer, 7031)
+            buyUpgrade(this.layer, 7032)
+            buyUpgrade(this.layer, 7033)
+            buyUpgrade(this.layer, 7041)
+            buyUpgrade(this.layer, 7042)
+            buyUpgrade(this.layer, 7043)
+            buyUpgrade(this.layer, 7044)
+            buyUpgrade(this.layer, 7051)
+            buyUpgrade(this.layer, 7061)
+            buyUpgrade(this.layer, 8011)
+            buyUpgrade(this.layer, 8021)
+            buyUpgrade(this.layer, 8022)
+            buyUpgrade(this.layer, 8031)
+            buyUpgrade(this.layer, 8032)
+            buyUpgrade(this.layer, 8033)
+            buyUpgrade(this.layer, 8041)
+        }
     },
 })
 
@@ -2489,9 +2523,9 @@ addLayer("CD2New", {
         return new Decimal(1)
     },
     row: "ghost",
-    layerShown() {return player["PTNew"].points.gte(1e3) || player[this.layer].points.gte(1)},
-    deactivated() {return inChallenge("CD3New", 21) || inChallenge("CD3New", 22) || inChallenge("CD3New", 32) || inChallenge("CD6New", 21) || inChallenge("CD6New", 22) || inChallenge("CD6New", 31) || inChallenge("CD6New", 32) || inChallenge("CD6New", 33) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42)},
-    branches: ["CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New"],
+    layerShown() {return player["PTNew"].points.gte(5e3) || player[this.layer].points.gte(1)},
+    deactivated() {return inChallenge("CD3New", 21) || inChallenge("CD3New", 22) || inChallenge("CD3New", 32) || inChallenge("CD6New", 21) || inChallenge("CD6New", 22) || inChallenge("CD6New", 31) || inChallenge("CD6New", 32) || inChallenge("CD6New", 33) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42) || inChallenge("CD10New", 11) || inChallenge("CD10New", 22) || inChallenge("CD10New", 31) || inChallenge("CD10New", 32) || inChallenge("CD10New", 33) || inChallenge("CD10New", 41) || inChallenge("CD10New", 44)},
+    branches: ["CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New", "CD10New"],
     resetsNothing: true,
     autoPrestige() {return hasMilestone(this.layer, 11) || hasUpgrade("CD7New", 21) || getBuyableAmount("CD4New", 41).gte(4)},
     canBuyMax() {return hasMilestone("CD5New", 1) || hasUpgrade("CD7New", 21) || getBuyableAmount("CD4New", 41).gte(4)},
@@ -2671,8 +2705,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'Autobuy The First Upgrade Tree and /1e22 CD3 Requirement'
             },
-            done() { return player[this.layer].points.gte(17) && hasChallenge("CD3New", 12) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasChallenge("CD3New", 12)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(17) && (hasChallenge("CD3New", 12) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasChallenge("CD3New", 12) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         13: {
             requirementDescription() {
@@ -2681,8 +2715,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'CD3 Resets Nothing'
             },
-            done() { return player[this.layer].points.gte(18) && hasChallenge("CD3New", 12) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasChallenge("CD3New", 12)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(18) && (hasChallenge("CD3New", 12) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasChallenge("CD3New", 12) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         14: {
             requirementDescription() {
@@ -2691,8 +2725,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x3 CD1 Gain'
             },
-            done() { return player[this.layer].points.gte(21) && getBuyableAmount("CD4New", 31).gte(4) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && getBuyableAmount("CD4New", 31).gte(4)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(21) && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         15: {
             requirementDescription() {
@@ -2701,8 +2735,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x1.2 CD4 Gain'
             },
-            done() { return player[this.layer].points.gte(22) && getBuyableAmount("CD4New", 31).gte(4) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && getBuyableAmount("CD4New", 31).gte(4)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(22) && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (getBuyableAmount("CD4New", 31).gte(4) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         16: {
             requirementDescription() {
@@ -2711,8 +2745,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x2.1 CD1 Gain and Autobuy the Fourth Tree'
             },
-            done() { return player[this.layer].points.gte(30) && hasMilestone("CD5New", 1) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasMilestone("CD5New", 1)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(30) && (hasMilestone("CD5New", 1) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasMilestone("CD5New", 1) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         17: {
             requirementDescription() {
@@ -2721,8 +2755,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x42 CD1 Gain and Autobuy the Sixth CD1 Tree'
             },
-            done() { return player[this.layer].points.gte(42) && hasUpgrade("CD7New", 42) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasUpgrade("CD7New", 42)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(42) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         18: {
             requirementDescription() {
@@ -2731,8 +2765,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x42 Pratice Time Gain and Autobuy the Seventh CD1 Tree'
             },
-            done() { return player[this.layer].points.gte(43) && hasUpgrade("CD7New", 42) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasUpgrade("CD7New", 42)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(43) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         19: {
             requirementDescription() {
@@ -2741,8 +2775,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x42 CD4 Gain and +5% of CD4/s'
             },
-            done() { return player[this.layer].points.gte(44) && hasUpgrade("CD7New", 42) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasUpgrade("CD7New", 42)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(44) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         20: {
             requirementDescription() {
@@ -2751,8 +2785,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'x4.2 CD7 Gain'
             },
-            done() { return player[this.layer].points.gte(44) && hasUpgrade("CD7New", 42) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasUpgrade("CD7New", 42)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(44) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasUpgrade("CD7New", 42) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
         21: {
             requirementDescription() {
@@ -2761,8 +2795,8 @@ addLayer("CD2New", {
             effectDescription() {
                 return 'Autobuy The seventh CD4 Buyable and it cost Nothing'
             },
-            done() { return player[this.layer].points.gte(44) && hasMilestone("CD8New", 5) },
-            unlocked() {return (hasMilestone(this.layer, this.id - 1) && hasUpgrade("CD7New", 42)) || hasMilestone(this.layer, this.id)},
+            done() { return player[this.layer].points.gte(44) && (hasMilestone("CD8New", 5) || inChallenge("CD10New", 21)) },
+            unlocked() {return (hasMilestone(this.layer, this.id - 1) && (hasMilestone("CD8New", 5) || inChallenge("CD10New", 21))) || hasMilestone(this.layer, this.id)},
         },
     },
 })
@@ -2816,7 +2850,8 @@ addLayer("CD3New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e27) || player[this.layer].points.gte(1) || inChallenge(this.layer, 31) || inChallenge(this.layer, 32) || inChallenge(this.layer, 33) || inChallenge(this.layer, 41) || inChallenge(this.layer, 42)},
-    branches: ["CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New"],
+    deactivated() {return inChallenge("CD10New", 11) || inChallenge("CD10New", 21) || inChallenge("CD10New", 31) || inChallenge("CD10New", 32) || inChallenge("CD10New", 33) || inChallenge("CD10New", 41) || inChallenge("CD10New", 42) || inChallenge("CD10New", 44)},
+    branches: ["CD4New", "CD5New", "CD6New", "CD7New", "CD8New", "CD9New", "CD10New"],
     resetsNothing: true,
     autoPrestige() {return getBuyableAmount("CD4New", 41).gte(4)},
     canBuyMax() {return getBuyableAmount("CD4New", 41).gte(4)},
@@ -2880,19 +2915,19 @@ addLayer("CD3New", {
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
             },
-            unlocked() {return player[this.layer].points.gte(1) || hasChallenge(this.layer, this.id)},
+            unlocked() {return player[this.layer].points.gte(1) || inChallenge("CD10New", 22) || hasChallenge(this.layer, this.id)},
         },
         21: {
             name: "Hen 2",
             challengeDescription: "Tous les boosts CD2 sont désactivés",
-            goalDescription: "2e38 Temps de pratique",
+            goalDescription: "1e9 Temps de pratique",
             rewardDescription: "Débloquez plus de jalons CD2",
-            canComplete: function() {return player["PTNew"].points.gte(200e36)},
+            canComplete: function() {return player["PTNew"].points.gte(1e9)},
             completionLimit: 1,
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
             },
-            unlocked() {return player[this.layer].points.gte(2) || hasChallenge(this.layer, this.id)},
+            unlocked() {return player[this.layer].points.gte(2) || inChallenge("CD10New", 22) || hasChallenge(this.layer, this.id)},
         },
         22: {
             name: "Hen 3",
@@ -2904,7 +2939,7 @@ addLayer("CD3New", {
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
             },
-            unlocked() {return player[this.layer].points.gte(3) || hasChallenge(this.layer, this.id)},
+            unlocked() {return player[this.layer].points.gte(3) || inChallenge("CD10New", 22) || hasChallenge(this.layer, this.id)},
         },
         31: {
             name: "Hen 4",
@@ -2921,14 +2956,14 @@ addLayer("CD3New", {
         32: {
             name: "Hen 5",
             challengeDescription: "^0.25 Le gain de temps de pratique et tous les boosts de CD2 sont désactivés. Ça en fait un CD5 sans aucun gain du tout",
-            goalDescription: "1e73 Temps de Pratique",
+            goalDescription: "1e42 Temps de Pratique",
             rewardDescription: "/1,000 CD2 Exigence et /1.1 Exigence CD5",
-            canComplete: function() {return player["PTNew"].points.gte(10e72)},
+            canComplete: function() {return player["PTNew"].points.gte(1e42)},
             completionLimit: 1,
             onEnter() {
                 layers["CD5New"].onPrestige(new Decimal(0))
             },
-            unlocked() {return (player[this.layer].points.gte(5) && hasMilestone("CD5New", 1)) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+            unlocked() {return (player[this.layer].points.gte(5) && hasMilestone("CD5New", 1)) || inChallenge("CD10New", 22) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
         },
         33: {
             name: "Hen 6",
@@ -2940,7 +2975,7 @@ addLayer("CD3New", {
             onEnter() {
                 layers["CD6New"].onPrestige(new Decimal(0))
             },
-            unlocked() {return (player[this.layer].points.gte(6) && hasChallenge("CD6New", 22)) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+            unlocked() {return (player[this.layer].points.gte(6) && hasChallenge("CD6New", 22)) || inChallenge("CD10New", 22) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
         },
         41: {
             name: "Hen 7",
@@ -2952,7 +2987,7 @@ addLayer("CD3New", {
             onEnter() {
                 layers["CD7New"].onPrestige(new Decimal(0))
             },
-            unlocked() {return (player[this.layer].points.gte(7) && hasUpgrade("CD7New", 43)) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+            unlocked() {return (player[this.layer].points.gte(7) && hasUpgrade("CD7New", 43)) || inChallenge("CD10New", 22) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
         },
         42: {
             name: "Hen 8",
@@ -2964,7 +2999,7 @@ addLayer("CD3New", {
             onEnter() {
                 layers["CD8New"].onPrestige(new Decimal(0))
             },
-            unlocked() {return (player[this.layer].points.gte(8) && hasMilestone("CD8New", 6)) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+            unlocked() {return (player[this.layer].points.gte(8) && hasMilestone("CD8New", 6)) || inChallenge("CD10New", 22) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
         },
     },
 })
@@ -3037,9 +3072,15 @@ addLayer("CD4New", {
         if(hasMilestone("CD8New", 1)) mult = mult.times(25)
 
         if(getBuyableAmount("CD9New", 31).gte(1)) mult = mult.times(buyableEffect("CD9New", 31))
+            
+        if(hasChallenge("CD10New", 22)) mult = mult.times("e1000")
+        if(hasChallenge("CD10New", 33)) mult = mult.times("e1000")
+        if(hasChallenge("CD10New", 44)) mult = mult.times("e5000")
 
         // Exp
         let Exp = new Decimal(1)
+        
+        if(hasChallenge("CD10New", 42)) Exp = Exp.times(1.05)
 
         if(hasChallenge("CD3New", 41)) Exp = Exp.times(1.05)
 
@@ -3057,7 +3098,8 @@ addLayer("CD4New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e33) || player[this.layer].points.gte(1) || getBuyableAmount(this.layer, 11).add(getBuyableAmount(this.layer, 21)).add(getBuyableAmount(this.layer, 22)).add(getBuyableAmount(this.layer, 31)).gte(1)},
-    branches: ["CD7New", "CD8New", "CD9New"],
+    deactivated() {return inChallenge("CD10New", 11) || inChallenge("CD10New", 21) || inChallenge("CD10New", 22) || inChallenge("CD10New", 32) || inChallenge("CD10New", 33) || inChallenge("CD10New", 42) || inChallenge("CD10New", 43) || inChallenge("CD10New", 44)},
+    branches: ["CD7New", "CD8New", "CD9New", "CD10New"],
     passiveGeneration() {
         let Gen = new Decimal(0)
         
@@ -3141,7 +3183,7 @@ addLayer("CD4New", {
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             effect() { return new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal.max(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000), new Decimal(0)).pow(0.5).times(-1), new Decimal(0))) },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -3155,7 +3197,7 @@ addLayer("CD4New", {
                 return new Decimal(10).pow(getBuyableAmount(this.layer, this.id).times(-1))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -3166,7 +3208,7 @@ addLayer("CD4New", {
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             effect() { return new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.max(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000), new Decimal(0)).pow(0.5).times(-1)) },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -3180,7 +3222,7 @@ addLayer("CD4New", {
                 return new Decimal.min(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)), new Decimal(1e3))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -3194,7 +3236,7 @@ addLayer("CD4New", {
                 return new Decimal(1.01).pow(getBuyableAmount(this.layer, this.id).times(-1))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             unlocked() {return hasMilestone("CD5New", 3)}
@@ -3209,7 +3251,7 @@ addLayer("CD4New", {
                 return new Decimal(1.01).pow(getBuyableAmount(this.layer, this.id).times(-1))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                if(!(hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             unlocked() {return hasChallenge("CD6New", 31)}
@@ -3227,7 +3269,7 @@ addLayer("CD4New", {
                 if(!hasMilestone("CD2New", 21)) player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
-            unlocked() {return hasUpgrade("CD7New", 44)}
+            unlocked() {return (hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))}
         },
         42: {
             title() {return "<h2>Cheaper Maids I</h2>"},
@@ -3247,7 +3289,7 @@ addLayer("CD4New", {
         43: {
             title() {return "<h2>More Ladies I</h2>"},
             cost(x) { return new Decimal.floor(new Decimal(2.25).pow(x.times(2))).times("e1733") },
-            display() { return "<h3>x4 CD9 Gain Per level (softcaped at x1,000) at Level 4 Autoreset for CD8</h3><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+" CD9 Gain</h3>" },
+            display() { return "<h3>x4 CD9 Gain Per level (softcaped at x1,000) at Level 4 +4% CD9/s</h3><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+" CD9 Gain</h3>" },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
             effect() {
                 if(inChallenge("CD6New", 31) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42)) return new Decimal(1)
@@ -3259,10 +3301,25 @@ addLayer("CD4New", {
             },
             unlocked() {return hasMilestone("CD8New", 20)}
         },
+        44: {
+            title() {return "<h2>Prayed Lords I</h2>"},
+            cost(x) { return new Decimal.floor(new Decimal(2.25).pow(x.times(2))).times("e10000") },
+            display() { return "<h3>x3.14 CD1, CD4, CD7 and CD9 Gains Per Level (softcaped at x1,000)</h3><br><br><br><h2>Cost: "+format(this.cost())+"</h2><br><h3>Effect: x"+format(this.effect())+" CD1, CD4, CD7 and CD9 Gains</h3>" },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            effect() {
+                if(inChallenge("CD6New", 31) || inChallenge("CD6New", 41) || inChallenge("CD6New", 42)) return new Decimal(1)
+                return new Decimal(3.14).pow(getBuyableAmount(this.layer, this.id)).add(new Decimal.min(new Decimal.max(new Decimal(4).pow(getBuyableAmount(this.layer, this.id)).add(-1000), new Decimal(0)).pow(0.5).times(-1), new Decimal(0)))
+            },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            unlocked() {return hasChallenge("CD10New", 31)}
+        },
     },
     automate() {
         if(player[this.layer].points.gt(1.79e308) && !player[this.layer].BrInf) player[this.layer].points = new Decimal(1.79e308)
-        if(hasUpgrade("CD7New", 44)) {
+        if((hasUpgrade("CD7New", 44) || inChallenge("CD10New", 11))) {
             for (let index = 0; index < 34; index++) {
                 if(layers[this.layer].buyables[index]) {
                     if(layers[this.layer].buyables[index].canAfford()) {
@@ -3279,6 +3336,14 @@ addLayer("CD4New", {
         if(hasMilestone("CD8New", 20)) {
             if(layers[this.layer].buyables[42].canAfford()) {
                 layers[this.layer].buyables[42].buy()
+            }
+        }
+        if(hasChallenge("CD10New", 44)) {
+            if(layers[this.layer].buyables[43].canAfford()) {
+                layers[this.layer].buyables[43].buy()
+            }
+            if(layers[this.layer].buyables[44].canAfford()) {
+                layers[this.layer].buyables[44].buy()
             }
         }
     },
@@ -3337,7 +3402,8 @@ addLayer("CD5New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e75) || player[this.layer].points.gte(1)},
-    branches: ["CD7New", "CD8New", "CD9New"],
+    deactivated() {return inChallenge("CD10New", 11) || inChallenge("CD10New", 21) || inChallenge("CD10New", 22) || inChallenge("CD10New", 31) || inChallenge("CD10New", 33) || inChallenge("CD10New", 41) || inChallenge("CD10New", 43) || inChallenge("CD10New", 44)},
+    branches: ["CD7New", "CD8New", "CD9New", "CD10New"],
     resetsNothing: true,
     autoPrestige() {return getBuyableAmount("CD4New", 41).gte(4)},
     canBuyMax() {return getBuyableAmount("CD4New", 41).gte(4)},
@@ -3536,7 +3602,8 @@ addLayer("CD6New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e100) || player[this.layer].points.gte(1) || inChallenge(this.layer, 41) || inChallenge(this.layer, 42)},
-    branches: ["CD7New", "CD8New", "CD9New"],
+    deactivated() {return inChallenge("CD10New", 11) || inChallenge("CD10New", 21) || inChallenge("CD10New", 22) || inChallenge("CD10New", 31) || inChallenge("CD10New", 32) || inChallenge("CD10New", 41) || inChallenge("CD10New", 42) || inChallenge("CD10New", 43) || inChallenge("CD10New", 44)},
+    branches: ["CD7New", "CD8New", "CD9New", "CD10New"],
     resetsNothing: true,
     autoPrestige() {return getBuyableAmount("CD4New", 41).gte(4)},
     canBuyMax() {return getBuyableAmount("CD4New", 41).gte(4)},
@@ -3618,9 +3685,9 @@ addLayer("CD6New", {
         21: {
             name: "Egg 2",
             challengeDescription: "^0.5 Practice Time and All CD2 Boosts Don't Work",
-            goalDescription: "1e44 Practice Time",
+            goalDescription: "1e18 Practice Time",
             rewardDescription: "Keep Milestones On this Reset and -0.025 CD2 Exponent",
-            canComplete: function() {return player["PTNew"].points.gte(10e42)},
+            canComplete: function() {return player["PTNew"].points.gte(1e18)},
             completionLimit: 1,
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
@@ -3630,9 +3697,9 @@ addLayer("CD6New", {
         22: {
             name: "Egg 3",
             challengeDescription: "Apply First 3 CD3 Challenges",
-            goalDescription: "1e14 Practice Time",
+            goalDescription: "1e9 Practice Time",
             rewardDescription: "Unlock a Sixth CD3 Challenge and Keep All challenges on this Reset",
-            canComplete: function() {return player["PTNew"].points.gte(100e12)},
+            canComplete: function() {return player["PTNew"].points.gte(1e9)},
             completionLimit: 1,
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
@@ -3642,9 +3709,9 @@ addLayer("CD6New", {
         31: {
             name: "Egg 4",
             challengeDescription: "^0.5 Practice Time, All CD2 Boosts Don't Work, and All CD4 Buyables' Effects are x1",
-            goalDescription: "1e21 Practice Time",
+            goalDescription: "1e30 Practice Time",
             rewardDescription: "Unlock a Sixth Buyable and x100 CD4 Gain",
-            canComplete: function() {return player["PTNew"].points.gte(1e21)},
+            canComplete: function() {return player["PTNew"].points.gte(1e30)},
             completionLimit: 1,
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
@@ -3654,9 +3721,9 @@ addLayer("CD6New", {
         32: {
             name: "Egg 5",
             challengeDescription: "^0.5 Practice Time, All CD2 Boosts Don't Work, Apply First 3 CD3 Challenges, and Don't Autogain CD1",
-            goalDescription: "100,000,000 Practice Time",
+            goalDescription: "5,000,000 Practice Time",
             rewardDescription: "Unlock 1 More CD5 Milestone",
-            canComplete: function() {return player["PTNew"].points.gte(100e6)},
+            canComplete: function() {return player["PTNew"].points.gte(5e6)},
             completionLimit: 1,
             onEnter() {
                 layers[this.layer].onPrestige(new Decimal(0))
@@ -3745,12 +3812,17 @@ addLayer("CD7New", {
         if(hasUpgrade("CD7New", 1031)) mult = mult.times(2)
 
         if(getBuyableAmount("CD9New", 41).gte(1)) mult = mult.times(buyableEffect("CD9New", 41))
+            
+        if(hasChallenge("CD10New", 44)) mult = mult.times("e5000")
 
         // Exp
         let Exp = new Decimal(1)
 
         if(hasUpgrade("CD1New", 7051)) Exp = Exp.times(1.01)
+
         if(hasChallenge('CD3New', 42)) Exp = Exp.times(1.05)
+        
+        if(hasChallenge("CD10New", 42)) Exp = Exp.times(1.05)
 
         // Raw
         let Raw = new Decimal(0)
@@ -3766,12 +3838,14 @@ addLayer("CD7New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e125) || player[this.layer].points.gte(1) || player[this.layer].upgrades.length > 0},
+    deactivated() {return inChallenge("CD10New", 44)},
     branches: ["PTNew"],
     passiveGeneration() {
         let Gen = new Decimal(0)
 
         if(hasMilestone("CD8New", 5)) Gen = Gen.add(0.05)
         if(hasMilestone("CD5New", 7)) Gen = Gen.add(0.20)
+        if(hasChallenge("CD10New", 32)) Gen = Gen.add(0.75)
 
         if(Gen.gt(0)) return Gen
     },
@@ -3801,12 +3875,16 @@ addLayer("CD7New", {
 	    }
 
         let CD2Keep = {}
+        
+        if(hasChallenge('CD10New', 21)) CD2Keep["milestones"] = "milestones"
 
         for (thing in masterKeep) {
 			CD2Keep[masterKeep[thing]] = masterKeep[thing]
 	    }
 
         let CD3Keep = {}
+        
+        if(hasChallenge('CD10New', 22)) CD3Keep["challenges"] = "challenges"
 
         for (thing in masterKeep) {
 			CD3Keep[masterKeep[thing]] = masterKeep[thing]
@@ -4177,6 +4255,7 @@ addLayer("CD8New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e185) || player[this.layer].points.gte(1)},
+    deactivated() {return inChallenge("CD10New", 44)},
     branches: ["PTNew"],
     resetsNothing: true,
     autoPrestige() {return getBuyableAmount("CD9New", 43).gte(4)},
@@ -4207,12 +4286,16 @@ addLayer("CD8New", {
 	    }
 
         let CD2Keep = {}
+        
+        if(hasChallenge('CD10New', 21)) CD2Keep["milestones"] = "milestones"
 
         for (thing in masterKeep) {
 			CD2Keep[masterKeep[thing]] = masterKeep[thing]
 	    }
 
         let CD3Keep = {}
+        
+        if(hasChallenge('CD10New', 22)) CD3Keep["challenges"] = "challenges"
 
         for (thing in masterKeep) {
 			CD3Keep[masterKeep[thing]] = masterKeep[thing]
@@ -4523,9 +4606,13 @@ addLayer("CD9New", {
         if(getBuyableAmount("CD4New", 43).gte(1)) mult = mult.times(buyableEffect("CD4New", 43))
 
         if(getBuyableAmount("CD9New", 43).gte(1)) mult = mult.times(buyableEffect("CD9New", 43))
+            
+        if(hasChallenge("CD10New", 44)) mult = mult.times("e5000")
 
         // Exp
         let Exp = new Decimal(1)
+        
+        if(hasChallenge("CD10New", 42)) Exp = Exp.times(1.05)
 
         // Raw
         let Raw = new Decimal(0)
@@ -4539,11 +4626,14 @@ addLayer("CD9New", {
     },
     row: "ghost",
     layerShown() {return player["PTNew"].points.gte(1e249) || player[this.layer].points.gte(1) || getBuyableAmount(this.layer, 11).gte(1) || getBuyableAmount(this.layer, 21).gte(1) || getBuyableAmount(this.layer, 22).gte(1) || getBuyableAmount(this.layer, 31).gte(1) || getBuyableAmount(this.layer, 32).gte(1) || getBuyableAmount(this.layer, 33).gte(1) || getBuyableAmount(this.layer, 41).gte(1) || getBuyableAmount(this.layer, 42).gte(1) || getBuyableAmount(this.layer, 43).gte(1)},
+    deactivated() {return inChallenge("CD10New", 44)},
     branches: ["PTNew"],
     passiveGeneration() {
         let Gen = new Decimal(0)
 
         if(hasMilestone("CD8New", 17)) Gen = Gen.add(0.01)
+        if(getBuyableAmount("CD4New", 43).gte(4)) Gen = Gen.add(0.04)
+        if(hasChallenge("CD10New", 32)) Gen = Gen.add(0.20)
 
         if(Gen.gt(0)) return Gen
     },
@@ -4552,6 +4642,11 @@ addLayer("CD9New", {
         let masterKeep = ["BrInf"]
         
         if(hasMilestone("CD8New", 13)) masterKeep["challenges"] = "challenges"
+
+        if(hasChallenge("CD10New", 44)) masterKeep["upgrades"] = "upgrades"
+        if(hasChallenge("CD10New", 44)) masterKeep["milestones"] = "milestones"
+        if(hasChallenge("CD10New", 44)) masterKeep["buyables"] = "buyables"
+        if(hasChallenge("CD10New", 44)) masterKeep["points"] = "points"
 
         let PTKeep = {start: "start"}
 
@@ -4566,12 +4661,16 @@ addLayer("CD9New", {
 	    }
 
         let CD2Keep = {}
+        
+        if(hasChallenge('CD10New', 21)) CD2Keep["milestones"] = "milestones"
 
         for (thing in masterKeep) {
 			CD2Keep[masterKeep[thing]] = masterKeep[thing]
 	    }
 
         let CD3Keep = {}
+        
+        if(hasChallenge('CD10New', 22)) CD3Keep["challenges"] = "challenges"
 
         for (thing in masterKeep) {
 			CD3Keep[masterKeep[thing]] = masterKeep[thing]
@@ -4694,7 +4793,7 @@ addLayer("CD9New", {
                 return new Decimal(1.05).pow(getBuyableAmount(this.layer, this.id).times(-1))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -4707,7 +4806,7 @@ addLayer("CD9New", {
                 return new Decimal(1.05).pow(getBuyableAmount(this.layer, this.id).times(-1))
             },
             buy() {
-                if(!hasUpgrade("CD7New", 44)) player[this.layer].points = player[this.layer].points.sub(this.cost())
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
         },
@@ -4762,5 +4861,259 @@ addLayer("CD9New", {
                 }
             }
         }
+    },
+})
+
+addLayer("CD10New", {
+    name: "lords a-leaping",
+    symbol: "CD10",
+    position: 1,
+    startData() { return {
+        unlocked: false,
+		points: new Decimal(0),
+    }},
+    color: "#dadada",
+    requires: new Decimal("e4000"),
+    resource: "lords a-leaping",
+    baseResource: "CD4",
+    baseAmount() {return player['CD4New'].points},
+    type: "static",
+    exponent: 1,
+    base: new Decimal("e2000"),
+    roundUpCost: true,
+    gainMult() {
+        gain = new Decimal(0)
+
+        // Base
+        let base = new Decimal(1)
+
+        // Mult
+        let mult = new Decimal(1)
+
+        // Exp
+        let Exp = new Decimal(1)
+
+        // Raw
+        let Raw = new Decimal(0)
+
+        gain = base.times(mult).pow(Exp).add(Raw)
+
+        return gain
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    row: "ghost",
+    layerShown() {return player["PTNew"].points.gte("e15000") || player[this.layer].points.gte(1)},
+    branches: ["CD7New", "CD8New", "CD9New"],
+    resetsNothing: true,
+    autoPrestige() {return hasChallenge("CD10New", 44)},
+    canBuyMax() {return hasChallenge("CD10New", 44)},
+    onPrestige(gain) {
+        let masterKeep = ["BrInf"]
+
+        if(hasChallenge("CD10New", 44)) masterKeep["upgrades"] = "upgrades"
+        if(hasChallenge("CD10New", 44)) masterKeep["milestones"] = "milestones"
+        if(hasChallenge("CD10New", 44)) masterKeep["buyables"] = "buyables"
+        if(hasChallenge("CD10New", 44)) masterKeep["points"] = "points"
+
+        let PTKeep = {start: "start"}
+
+        for (thing in masterKeep) {
+			PTKeep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD1Keep = {}
+
+        for (thing in masterKeep) {
+			CD1Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD2Keep = {}
+        
+        if(hasChallenge('CD10New', 21)) CD2Keep["milestones"] = "milestones"
+
+        for (thing in masterKeep) {
+			CD2Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD3Keep = {}
+        
+        if(hasChallenge('CD10New', 22)) CD3Keep["challenges"] = "challenges"
+
+        for (thing in masterKeep) {
+			CD3Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD4Keep = {}
+
+        for (thing in masterKeep) {
+			CD4Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD5Keep = {}
+
+        for (thing in masterKeep) {
+			CD5Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        let CD6Keep = {}
+
+        for (thing in masterKeep) {
+			CD6Keep[masterKeep[thing]] = masterKeep[thing]
+	    }
+
+        layerDataReset('CD1New', CD1Keep)
+        layerDataReset('CD2New', CD2Keep)
+        layerDataReset('CD3New', CD3Keep)
+        layerDataReset('CD4New', CD4Keep)
+        layerDataReset('CD5New', CD5Keep)
+        layerDataReset('CD6New', CD6Keep)
+        layerDataReset('PTNew', PTKeep)
+    },
+    infoboxes: {
+        1: {
+            title: "Your Sixth Verse",
+            body() { return "You Learn About What a Lord Means and Pray to The Lords of the Song. (This is a joke. There is no Song Lords Take this as like a Myth)" },
+        },
+    },
+    tabFormat: {
+        "Challenges": {
+            content: [
+                ["infobox", 1],
+                ["display-text",
+                function() { return 'You have ' + format(player[this.layer].points) + ' ' + layers[this.layer].resource },
+                { "color": "#dadada", "font-size": "24px" }],
+                "blank",
+                "prestige-button",
+                "blank",
+                "blank",
+                "challenges",
+                "blank",
+                "blank",
+            ],
+        },
+    },
+    challenges: {
+        11: {
+            name: "Lord 1. The Lord of Partridges",
+            challengeDescription: "Confine yourself to CD1. Have all CD1 Trees to this Point Unlocked and Deactivate All Layers Below But CD1",
+            goalDescription: "1e7,500 Practice Time",
+            rewardDescription: "x1e500 CD1 Gain",
+            canComplete: function() {return player["PTNew"].points.gte("e7500")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(1) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        21: {
+            name: "Lord 2. The Lord of Turtle Doves",
+            challengeDescription: "Confine yourself to CD2. Have all CD2 Milestones to this Point Unlocked and Deactivate All Layers Below But CD2",
+            goalDescription: "1e6,666 Practice Time",
+            rewardDescription: "Keep All CD2 Milestones on All Row 4 Resets",
+            canComplete: function() {return player["PTNew"].points.gte("e6666")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(2) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        22: {
+            name: "Lord 3. The Lord of French Hens",
+            challengeDescription: "Confine yourself to CD3. Have all CD3 Challenges to this Point Unlocked and Deactivate All Layers Below But CD3",
+            goalDescription: "1e8,500 Practice Time",
+            rewardDescription: "x1e1000 CD1 and CD4 Gains and Keep CD3 challenges on Row 4 Resets",
+            canComplete: function() {return player["PTNew"].points.gte("e8500")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(3) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        31: {
+            name: "Lord 4. The Lord of Calling Birds",
+            challengeDescription: "Confine yourself to CD4. Deactivate All Layers Below But CD4",
+            goalDescription: "1e9,500 Practice Time",
+            rewardDescription: "Unlock a Tenth Buyable",
+            canComplete: function() {return player["PTNew"].points.gte("e9500")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(4) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        32: {
+            name: "Lord 5. The Lord of Gold Rings",
+            challengeDescription: "Confine yourself to CD5. Deactivate All Layers Below But CD5",
+            goalDescription: "1e11,111 Practice Time",
+            rewardDescription: "+75% CD7/s and +20% CD9/s",
+            canComplete: function() {return player["PTNew"].points.gte("e11111")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(5) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        33: {
+            name: "Lord 6. The Lord of Geese a-laying",
+            challengeDescription: "Confine yourself to CD6. Deactivate All Layers Below But CD6",
+            goalDescription: "1e13,333 Practice Time",
+            rewardDescription: "x1,000 Practice Time and CD1 Gains",
+            canComplete: function() {return player["PTNew"].points.gte("e13333")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(6) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        41: {
+            name: "Lord 7. The Lord of Swans a-swimming",
+            challengeDescription: "Confine yourself to CD7. Deactivate All Layers below But CD1 and CD4",
+            goalDescription: "1e16,000 Practice Time",
+            rewardDescription: "x1e5,000 CD1 Gain and x1e1,000 CD4 Gain",
+            canComplete: function() {return player["PTNew"].points.gte("e16000")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(7) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        42: {
+            name: "Lord 8. The Lord of Maids a-Milking",
+            challengeDescription: "Confine yourself to CD8. Deactivate All Layers below but CD2 and CD5",
+            goalDescription: "1e16,666 Practice Time",
+            rewardDescription: "^1.05 CD1, CD4, CD7, and CD9 Gains",
+            canComplete: function() {return player["PTNew"].points.gte("e16666")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(8) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        43: {
+            name: "Lord 9. The Lord of Ladies Dancing",
+            challengeDescription: "Confine yourself to CD9. Deactivate All Layers below but CD1, CD2, and CD3",
+            goalDescription: "1e30,000 Practice Time",
+            rewardDescription: "^1.05 Practice Time Gain",
+            canComplete: function() {return player["PTNew"].points.gte("e30000")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(9) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
+        44: {
+            name: "Lord 10. The Lord of Lords a-Leaping",
+            challengeDescription: "Confine yourself to CD10. Deactivate All Layers on this row and Below but this Layer",
+            goalDescription: "1e18,555 Practice Time",
+            rewardDescription: "x1e5,000 Pratice Time, CD1, CD4, CD7, CD9 Gains, Automate Everything to this Point and All Everything Costs Nothing and Resets Nothing",
+            canComplete: function() {return player["PTNew"].points.gte("e18555")},
+            completionLimit: 1,
+            onEnter() {
+                layers[this.layer].onPrestige(new Decimal(0))
+            },
+            unlocked() {return player[this.layer].points.gte(10) || inChallenge(this.layer, this.id) || hasChallenge(this.layer, this.id)},
+        },
     },
 })
