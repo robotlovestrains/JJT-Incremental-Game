@@ -24,16 +24,22 @@ let modInfo = {
 }
 
 // Set your version num
-let value = "14.9"
+let value = "14.10"
 
 // Set your version and name
 let VERSION = {
 	num: "Alpha "+value,
-	name: "Christmas Time PT. 10 (#IJustChangedSetup)",
+	name: "Christmas Time PT. 11",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
-	<h3>Christmas Time PT. 10 (#IJustChangedSetup)</h3><br>
+	<h3>vAlpha 14.10 (not 14.1) Christmas Time PT. 11</h3><br>
+		- Added a New Layer<br>
+		- Fixed some Names<br>
+		- Did QoL Gameplay changes<br>
+		Still getting used to the new setup.<br>
+		<br>
+	<h3>vAlpha 14.9 Christmas Time PT. 10 (#IJustChangedSetup)</h3><br>
 		- Added a New Layer<br>
 		- Changed the Day nine Requirement to 1e15,000<br>
 		- Made The Christmas Event Possible to CD7<br>
